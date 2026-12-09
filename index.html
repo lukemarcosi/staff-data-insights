@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Co. — E-Commerce & Paid Acquisition Analytics</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0F172A',
+              slate: '#1E293B',
+              accent: '#4F46E5',
+              emerald: '#10B981',
+              amber: '#F59E0B',
+              rose: '#F43F5E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* Custom scrollbar for clean tables & AI responses */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    .card-surface {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.02);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-surface:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    }
+    /* Markdown output styling for Gemini responses */
+    .ai-prose h3 { font-size: 0.95rem; font-weight: 700; color: #0F172A; margin-top: 0.85rem; margin-bottom: 0.35rem; }
+    .ai-prose p { font-size: 0.875rem; line-height: 1.6; color: #334155; margin-bottom: 0.6rem; }
+    .ai-prose ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.65rem; }
+    .ai-prose li { font-size: 0.875rem; line-height: 1.55; color: #334155; margin-bottom: 0.25rem; }
+    .ai-prose strong { color: #0F172A; font-weight: 600; }
+    .ai-prose code { background: #F1F5F9; padding: 0.12rem 0.35rem; border-radius: 0.25rem; font-size: 0.8rem; color: #4F46E5; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium border border-slate-700">
+      <span id="toastIcon" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Dataset updated.</span>
+    </div>
+  </div>
+
+  <!-- Top Sticky Navigation & Controls Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand Identity -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-extrabold text-lg tracking-tighter shadow-sm">
+              SC.
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">Staff Co.</h1>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Shopify + Meta Live
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 font-medium">Apparel E-Commerce & Paid Acquisition Intelligence</p>
+            </div>
+          </div>
+
+          <!-- Mobile Quick Jump to AI -->
+          <a href="#ask-gemini-section" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-sm hover:bg-indigo-700">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Ask AI
+          </a>
+        </div>
+
+        <!-- Global Filters & Data Actions -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Timeframe Filter -->
+          <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+            <label for="timeframeSelect" class="sr-only">Timeframe</label>
+            <select id="timeframeSelect" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-800 px-2.5 py-1.5 rounded-lg focus:outline-none cursor-pointer">
+              <option value="12m">Full Year (12 Months)</option>
+              <option value="6m">Last 6 Months (Jul – Dec)</option>
+              <option value="q4">Q4 Peak Season (Oct – Dec)</option>
+              <option value="q1">Q1 Winter/Spring (Jan – Mar)</option>
+              <option value="q2">Q2 Summer Drop (Apr – Jun)</option>
+              <option value="q3">Q3 Fall Transition (Jul – Sep)</option>
+            </select>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+            <label for="categorySelect" class="sr-only">Category</label>
+            <select id="categorySelect" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-800 px-2.5 py-1.5 rounded-lg focus:outline-none cursor-pointer">
+              <option value="ALL">All Categories</option>
+              <option value="Tops & Tees">Tops & Tees</option>
+              <option value="Hoodies & Outerwear">Hoodies & Outerwear</option>
+              <option value="Bottoms">Bottoms</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+
+          <!-- Data Source Toggle / Import Modal Trigger -->
+          <button id="openDataModalBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            <span>Import / Switch Data</span>
+          </button>
+
+          <!-- Desktop Jump to Gemini Analyst -->
+          <a href="#ask-gemini-section" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-indigo-600 text-sm font-semibold shadow-sm transition">
+            <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+            <span>Ask Gemini Analyst</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Container -->
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- Active Filter Context Pill Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 text-xs">
+      <div class="flex flex-wrap items-center gap-2 text-slate-600">
+        <span class="font-semibold text-slate-900">Active View:</span>
+        <span id="activeTimeframeBadge" class="px-2.5 py-0.5 rounded-md bg-slate-100 font-semibold text-slate-800">Full Year (Jan – Dec)</span>
+        <span id="activeCategoryBadge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 font-semibold text-indigo-700">All Categories</span>
+        <span id="activeDatasetBadge" class="px-2.5 py-0.5 rounded-md bg-emerald-50 font-semibold text-emerald-700">Dataset: Staff Co. 2026 Store Benchmark</span>
+      </div>
+      <div class="text-slate-500">
+        MoM badges compare the final month of selection vs. the prior month.
+      </div>
+    </div>
+
+    <!-- SECTION 1: EXECUTIVE KPI OVERVIEW CARDS -->
+    <section aria-label="Executive KPI Overview">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <!-- KPI 1: Total Revenue & Net Sales -->
+        <div class="card-surface p-5 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Gross Revenue</p>
+              <h2 id="kpiRevenue" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">$1,482,900</h2>
+            </div>
+            <span id="kpiRevenueMom" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
+              +18.4% MoM
+            </span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Net Sales (after returns/disc.):</span>
+            <span id="kpiNetSales" class="font-bold text-slate-800">$1,318,450</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Total Orders & AOV -->
+        <div class="card-surface p-5 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Orders</p>
+              <h2 id="kpiOrders" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">16,840</h2>
+            </div>
+            <span id="kpiOrdersMom" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
+              +14.2% MoM
+            </span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Average Order Value (AOV):</span>
+            <span id="kpiAov" class="font-bold text-slate-800">$88.06</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Store Visits & Conversion Rate -->
+        <div class="card-surface p-5 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Store Visits (Sessions)</p>
+              <h2 id="kpiVisits" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">612,400</h2>
+            </div>
+            <span id="kpiVisitsMom" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
+              +11.8% MoM
+            </span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Store Conversion Rate (CVR):</span>
+            <span id="kpiCvr" class="font-bold text-indigo-600">2.75%</span>
+          </div>
+        </div>
+
+        <!-- KPI 4: Blended MER & Contribution Margin -->
+        <div class="card-surface p-5 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Blended MER (Rev / Ad Spend)</p>
+              <h2 id="kpiMer" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">5.18x</h2>
+            </div>
+            <span id="kpiMerMom" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700">
+              +0.34x MoM
+            </span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Contribution Margin (Post-Ad):</span>
+            <span id="kpiContribution" class="font-bold text-emerald-700">$614,200 (41.4%)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MONTHLY TRENDS & METRIC CORRELATION EXPLORER -->
+    <section class="space-y-6" aria-label="Monthly Trends and Correlations">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Monthly Trends & Metric Relationships</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Track seasonal apparel momentum and test statistical correlations between store metrics.</p>
+        </div>
+      </div>
+
+      <!-- Row 1: Revenue/Visits/CVR Dual-Axis Chart + Interactive Correlation Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Chart A: Revenue, Visits & CVR Combo (7 cols) -->
+        <div class="card-surface p-5 sm:p-6 lg:col-span-7 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Revenue, Store Visits & Conversion Rate</h3>
+              <p class="text-xs text-slate-500">Monthly Gross Revenue ($) vs. Sessions & Conversion Rate (%)</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-900"></span>Revenue</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Visits</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>CVR %</span>
+            </div>
+          </div>
+          <div class="relative w-full h-[300px] sm:h-[330px]">
+            <canvas id="revVisitsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart B: Interactive Metric Correlation Explorer (5 cols) -->
+        <div class="card-surface p-5 sm:p-6 lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Metric Correlation Explorer</h3>
+                <p class="text-xs text-slate-500">Compare any two monthly metrics side-by-side</p>
+              </div>
+              <span id="correlationBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                r = 0.94
+              </span>
+            </div>
+
+            <!-- Two Metric Selectors -->
+            <div class="grid grid-cols-2 gap-2.5 mb-3">
+              <div>
+                <label for="corrMetricX" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Primary Metric (Bar)</label>
+                <select id="corrMetricX" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:border-indigo-500">
+                  <option value="adSpend" selected>Facebook Ad Spend ($)</option>
+                  <option value="visits">Store Visits (Sessions)</option>
+                  <option value="orders">Total Orders</option>
+                  <option value="aov">Average Order Value ($)</option>
+                  <option value="discounts">Promo Discounts ($)</option>
+                  <option value="returnRate">Return Rate (%)</option>
+                </select>
+              </div>
+              <div>
+                <label for="corrMetricY" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Outcome Metric (Line)</label>
+                <select id="corrMetricY" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:border-indigo-500">
+                  <option value="revenue" selected>Total Gross Revenue ($)</option>
+                  <option value="organicRevenue">Organic / Direct Rev ($)</option>
+                  <option value="cvr">Conversion Rate (%)</option>
+                  <option value="grossMarginPct">Gross Margin (%)</option>
+                  <option value="orders">Total Orders</option>
+                  <option value="roas">Meta ROAS (x)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="relative w-full h-[210px]">
+              <canvas id="correlationChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Dynamic Statistical Takeaway Box -->
+          <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+            <p id="correlationInsight" class="text-xs leading-relaxed text-slate-700">
+              <strong class="text-slate-900">Strong Positive Correlation (r = 0.94):</strong> Scaling Facebook Ad Spend strongly predicts higher Total Gross Revenue across selected months.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Product Category Monthly Revenue Breakdown -->
+      <div class="card-surface p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Monthly Revenue by Apparel Category</h3>
+            <p class="text-xs text-slate-500">Spot seasonal transitions (e.g., Summer Tees peaking in Jun–Jul vs. Hoodies & Outerwear surging in Oct–Dec)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-600"></span>Hoodies & Outerwear</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Tops & Tees</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500"></span>Bottoms</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Accessories</span>
+          </div>
+        </div>
+        <div class="relative w-full h-[270px] sm:h-[300px]">
+          <canvas id="categoryMonthlyChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FACEBOOK / META ADS PERFORMANCE & SALES IMPACT -->
+    <section class="space-y-6" aria-label="Facebook Ads Performance">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-blue-600 text-white text-xs font-bold">f</span>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Facebook & Instagram Ads — Revenue & Traffic Impact</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Measure direct attributed ROAS alongside the halo effect on organic store sessions and total sales.</p>
+        </div>
+      </div>
+
+      <!-- Paid Social KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+        <div class="card-surface p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Meta Ad Spend</p>
+          <p id="metaSpend" class="text-xl font-extrabold text-slate-900 mt-1">$286,200</p>
+          <p id="metaSpendShare" class="text-[11px] text-slate-500 mt-1">19.3% of Gross Rev</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Meta Attributed Rev</p>
+          <p id="metaRev" class="text-xl font-extrabold text-indigo-600 mt-1">$921,560</p>
+          <p id="metaRevShare" class="text-[11px] font-semibold text-indigo-700 mt-1">62.1% of Total Sales</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">In-Platform ROAS</p>
+          <p id="metaRoas" class="text-xl font-extrabold text-emerald-600 mt-1">3.22x</p>
+          <p id="metaRoasDelta" class="text-[11px] text-emerald-700 mt-1">Target: 2.80x+</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Blended CPA</p>
+          <p id="metaCpa" class="text-xl font-extrabold text-slate-900 mt-1">$28.14</p>
+          <p id="metaPurchases" class="text-[11px] text-slate-500 mt-1">10,170 Ad Orders</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Paid Traffic Share</p>
+          <p id="metaTrafficShare" class="text-xl font-extrabold text-slate-900 mt-1">58.4%</p>
+          <p id="metaVisits" class="text-[11px] text-slate-500 mt-1">357,640 Paid Visits</p>
+        </div>
+        <div class="card-surface p-4">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Avg CTR / CPM</p>
+          <p id="metaCtr" class="text-xl font-extrabold text-slate-900 mt-1">1.84%</p>
+          <p id="metaCpm" class="text-[11px] text-slate-500 mt-1">CPM: $16.40</p>
+        </div>
+      </div>
+
+      <!-- Paid vs Organic Sales Impact Chart + Campaign Funnel Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Paid vs Organic Revenue & Halo Effect Chart (6 cols) -->
+        <div class="card-surface p-5 sm:p-6 lg:col-span-6 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Paid Social vs. Organic/Direct Sales Impact</h3>
+              <p class="text-xs text-slate-500">How Meta Ads revenue (indigo) lifts Organic/Direct revenue (emerald)</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-600"></span>Meta Ads Rev</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>Organic / Direct</span>
+            </div>
+          </div>
+          <div class="relative w-full h-[270px]">
+            <canvas id="paidVsOrganicChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Meta Ads Campaign Funnel Breakdown Table (6 cols) -->
+        <div class="card-surface p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Meta Campaign Funnel Breakdown</h3>
+                <p class="text-xs text-slate-500">Performance across Prospecting, Retargeting, and Drop Campaigns</p>
+              </div>
+              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">7-Day Click / 1-Day View</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-2.5 pr-3">Campaign / Funnel</th>
+                    <th class="py-2.5 px-2 text-right">Spend</th>
+                    <th class="py-2.5 px-2 text-right">Orders</th>
+                    <th class="py-2.5 px-2 text-right">CPA</th>
+                    <th class="py-2.5 pl-2 text-right">ROAS</th>
+                  </tr>
+                </thead>
+                <tbody id="campaignsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span>Tip: Retargeting DPA delivers highest ROAS, while Advantage+ drives top-of-funnel volume.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PRODUCT CATEGORIES & SKU MERCHANDISING INSIGHTS -->
+    <section class="space-y-6" aria-label="Products and Categories">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Product Categories & SKU Merchandising Insights</h2>
+        <p class="text-xs sm:text-sm text-slate-500">Evaluate category profitability, return rates, add-to-cart friction, and inventory health.</p>
+      </div>
+
+      <!-- Category Summary Table -->
+      <div class="card-surface p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-base font-bold text-slate-900">Category Unit Economics & Sell-Through</h3>
+          <span class="text-xs text-slate-500">Click a category row to filter dashboard</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 pr-4">Apparel Category</th>
+                <th class="py-3 px-3 text-right">Gross Revenue</th>
+                <th class="py-3 px-3 text-right">Rev Share</th>
+                <th class="py-3 px-3 text-right">Units Sold</th>
+                <th class="py-3 px-3 text-right">Gross Margin</th>
+                <th class="py-3 px-3 text-right">Return Rate</th>
+                <th class="py-3 pl-3 text-right">Sell-Through</th>
+              </tr>
+            </thead>
+            <tbody id="categoryTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Top & Bottom SKUs Table with Search & Sort -->
+      <div class="card-surface p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">SKU Performance & Funnel Conversion</h3>
+            <p class="text-xs text-slate-500">Identify hero bestsellers and high-traffic products suffering from low add-to-cart or stockouts</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              id="skuSearchInput"
+              type="text"
+              placeholder="Search SKU or product..."
+              class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 w-44 sm:w-56"
+            />
+            <select id="skuSortSelect" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-800 focus:outline-none">
+              <option value="revenueDesc">Sort: Highest Revenue</option>
+              <option value="revenueAsc">Sort: Lowest Revenue</option>
+              <option value="atcDesc">Sort: Highest ATC %</option>
+              <option value="viewsDesc">Sort: Most Product Views</option>
+              <option value="cvrAsc">Sort: Lowest Product CVR %</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 pr-3">Product / SKU</th>
+                <th class="py-3 px-2">Category</th>
+                <th class="py-3 px-2 text-right">Page Views</th>
+                <th class="py-3 px-2 text-right">Add-to-Cart</th>
+                <th class="py-3 px-2 text-right">Units Sold</th>
+                <th class="py-3 px-2 text-right">Revenue</th>
+                <th class="py-3 pl-2 text-right">Stock Status</th>
+              </tr>
+            </thead>
+            <tbody id="skuTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ASK GEMINI AI DATA ANALYST -->
+    <section id="ask-gemini-section" class="scroll-mt-24" aria-label="Ask Gemini AI Data Analyst">
+      <div class="card-surface overflow-hidden border-indigo-200/80 shadow-md">
+        <!-- Header Banner -->
+        <div class="bg-slate-900 text-white px-5 sm:px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base sm:text-lg font-bold tracking-tight">Ask Gemini — Staff Co. AI Merchandising & Growth Analyst</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">Live Data Grounded</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">Ask questions about your active timeframe, categories, product conversion bottlenecks, or Facebook Ads ROAS.</p>
+            </div>
+          </div>
+
+          <!-- Optional Custom API Key Toggle (for local offline testing) -->
+          <div class="flex items-center gap-2">
+            <button id="toggleApiKeyBtn" class="text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition">
+              API Key Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible API Key Input (Hidden by default since Canvas injects API key automatically) -->
+        <div id="apiKeyDrawer" class="hidden bg-slate-800 text-slate-200 px-5 sm:px-7 py-3 border-b border-slate-700 text-xs">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <label for="customApiKeyInput" class="font-semibold text-slate-300 shrink-0">Optional Gemini API Key:</label>
+            <input id="customApiKeyInput" type="password" placeholder="Leave blank if running inside Gemini Canvas (auto-injected)..." class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            <span class="text-slate-400">Uses <code class="text-indigo-300">gemini-2.5-flash</code></span>
+          </div>
+        </div>
+
+        <!-- Main AI Chat & Prompt Workspace -->
+        <div class="p-5 sm:p-7 bg-white space-y-5">
+          <!-- One-Click Suggested Prompt Chips -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Suggested Executive Questions (Click to Analyze)</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+                Which product category is driving our highest margin & revenue growth?
+              </button>
+              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+                How strongly does Facebook Ad spend correlate with total store revenue & organic lift?
+              </button>
+              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+                Identify underperforming SKUs with high page views but low conversion or low stock.
+              </button>
+              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+                What Meta Ads budget shift would improve our blended ROAS & contribution margin next month?
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Bar -->
+          <form id="geminiChatForm" class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="geminiPromptInput"
+              type="text"
+              required
+              placeholder="Ask anything about Staff Co.'s sales, categories, visits, or Facebook Ads..."
+              class="flex-1 text-sm bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+            />
+            <button
+              id="geminiSubmitBtn"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition shrink-0 disabled:opacity-50"
+            >
+              <span>Analyze Data</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+
+          <!-- AI Output Area -->
+          <div id="geminiOutputContainer" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 min-h-[140px]">
+            <div id="geminiInitialState" class="flex flex-col sm:flex-row items-start sm:items-center gap-3 text-slate-500 text-xs sm:text-sm">
+              <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 font-bold">AI</div>
+              <p>Ready to analyze <strong class="text-slate-800">Staff Co.'s live filtered metrics</strong>. Click any suggested question above or type your own business query to receive data-backed recommendations.</p>
+            </div>
+
+            <!-- Loading Skeleton -->
+            <div id="geminiLoadingState" class="hidden space-y-3 animate-pulse">
+              <div class="flex items-center gap-2 text-xs font-semibold text-indigo-600">
+                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+                <span>Crunching Staff Co. Shopify & Meta Ads numbers...</span>
+              </div>
+              <div class="h-3 bg-slate-200 rounded w-3/4"></div>
+              <div class="h-3 bg-slate-200 rounded w-full"></div>
+              <div class="h-3 bg-slate-200 rounded w-5/6"></div>
+            </div>
+
+            <!-- Formatted Answer -->
+            <div id="geminiResponseContent" class="hidden ai-prose"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DATA IMPORT / SAMPLE DATASET MODAL -->
+  <div id="dataModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Import Custom Store Data or Switch Scenario</h3>
+          <p class="text-xs text-slate-500">Test different Staff Co. growth scenarios or paste your own monthly JSON/CSV export.</p>
+        </div>
+        <button id="closeDataModalBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Preset Scenario Switcher -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Quick-Load Sample Datasets</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" data-preset="standard" class="preset-btn text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition">
+              <div class="text-xs font-bold text-slate-900">Staff Co. 2026 Benchmark (Default)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">$1.48M Rev • Balanced Meta scaling & Q4 hoodie surge</div>
+            </button>
+            <button type="button" data-preset="hypergrowth" class="preset-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white transition">
+              <div class="text-xs font-bold text-slate-900">Aggressive Paid Scaling Scenario</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">$2.15M Rev • Higher Meta spend, slight CPA pressure</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Custom CSV / JSON Paste Area -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="customDataTextarea" class="block text-xs font-bold uppercase tracking-wider text-slate-500">2. Paste Monthly CSV or JSON Export</label>
+            <button id="loadCsvTemplateBtn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Insert CSV Template</button>
+          </div>
+          <p class="text-[11px] text-slate-500 mb-2">
+            CSV columns: <code class="bg-slate-100 px-1 rounded">month,visits,orders,revenue,discounts,returns,adSpend,metaRevenue,metaVisits</code>
+          </p>
+          <textarea
+            id="customDataTextarea"
+            rows="6"
+            placeholder="Paste your CSV rows or JSON array here..."
+            class="w-full text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-none focus:border-indigo-500"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button id="applyCustomDataBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-indigo-600 transition">Apply Imported Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-slate-200 mt-10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+    <div><strong class="text-slate-700">Staff Co.</strong> Internal E-Commerce & Paid Acquisition Analytics</div>
+    <div>Metrics synced across Shopify Storefront & Meta Ads Manager</div>
+  </footer>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. REALISTIC APPAREL E-COMMERCE DATASETS FOR "STAFF CO."
+    // =========================================================================
+    const PRESET_DATASETS = {
+      standard: {
+        name: "Staff Co. 2026 Store Benchmark",
+        monthly: [
+          { month: "Jan", visits: 38200, orders: 960,  revenue: 81600,  discounts: 6500,  returns: 5700,  adSpend: 16200, metaRevenue: 48600,  metaVisits: 21500, cpm: 14.2, ctr: 1.72, categories: { "Tops & Tees": 24500, "Hoodies & Outerwear": 32600, "Bottoms": 17900, "Accessories": 6600 } },
+          { month: "Feb", visits: 36400, orders: 930,  revenue: 79980,  discounts: 5800,  returns: 5200,  adSpend: 15400, metaRevenue: 47100,  metaVisits: 20400, cpm: 14.5, ctr: 1.76, categories: { "Tops & Tees": 25600, "Hoodies & Outerwear": 29500, "Bottoms": 18200, "Accessories": 6680 } },
+          { month: "Mar", visits: 44100, orders: 1170, revenue: 99450,  discounts: 7100,  returns: 6400,  adSpend: 18900, metaRevenue: 59800,  metaVisits: 25300, cpm: 15.1, ctr: 1.85, categories: { "Tops & Tees": 36800, "Hoodies & Outerwear": 30800, "Bottoms": 22900, "Accessories": 8950 } },
+          { month: "Apr", visits: 47800, orders: 1290, revenue: 108360, discounts: 7600,  returns: 6900,  adSpend: 20500, metaRevenue: 66200,  metaVisits: 27900, cpm: 15.4, ctr: 1.89, categories: { "Tops & Tees": 45500, "Hoodies & Outerwear": 26000, "Bottoms": 26100, "Accessories": 10760 } },
+          { month: "May", visits: 51200, orders: 1410, revenue: 117030, discounts: 8200,  returns: 7300,  adSpend: 22100, metaRevenue: 72400,  metaVisits: 30100, cpm: 15.8, ctr: 1.92, categories: { "Tops & Tees": 53800, "Hoodies & Outerwear": 22200, "Bottoms": 28100, "Accessories": 12930 } },
+          { month: "Jun", visits: 54900, orders: 1510, revenue: 123820, discounts: 9400,  returns: 7900,  adSpend: 23800, metaRevenue: 76900,  metaVisits: 32400, cpm: 16.0, ctr: 1.88, categories: { "Tops & Tees": 60700, "Hoodies & Outerwear": 18500, "Bottoms": 29700, "Accessories": 14920 } },
+          { month: "Jul", visits: 49600, orders: 1340, revenue: 109880, discounts: 8800,  returns: 7100,  adSpend: 21200, metaRevenue: 67500,  metaVisits: 28900, cpm: 15.6, ctr: 1.81, categories: { "Tops & Tees": 52700, "Hoodies & Outerwear": 17600, "Bottoms": 26400, "Accessories": 13180 } },
+          { month: "Aug", visits: 48300, orders: 1320, revenue: 112200, discounts: 7900,  returns: 7200,  adSpend: 21800, metaRevenue: 69100,  metaVisits: 28100, cpm: 16.2, ctr: 1.80, categories: { "Tops & Tees": 47100, "Hoodies & Outerwear": 25800, "Bottoms": 26900, "Accessories": 12400 } },
+          { month: "Sep", visits: 52800, orders: 1480, revenue: 131720, discounts: 8500,  returns: 8400,  adSpend: 25400, metaRevenue: 82300,  metaVisits: 31200, cpm: 16.9, ctr: 1.86, categories: { "Tops & Tees": 43500, "Hoodies & Outerwear": 46100, "Bottoms": 29000, "Accessories": 13120 } },
+          { month: "Oct", visits: 57900, orders: 1640, revenue: 150880, discounts: 9900,  returns: 9600,  adSpend: 28900, metaRevenue: 95400,  metaVisits: 34200, cpm: 17.8, ctr: 1.90, categories: { "Tops & Tees": 42200, "Hoodies & Outerwear": 63400, "Bottoms": 30200, "Accessories": 15080 } },
+          { month: "Nov", visits: 68400, orders: 2010, revenue: 186930, discounts: 18700, returns: 12900, adSpend: 36800, metaRevenue: 121500, metaVisits: 41200, cpm: 20.4, ctr: 1.98, categories: { "Tops & Tees": 46700, "Hoodies & Outerwear": 84100, "Bottoms": 35500, "Accessories": 20630 } },
+          { month: "Dec", visits: 62800, orders: 1780, revenue: 181050, discounts: 13200, returns: 12400, adSpend: 35200, metaRevenue: 114760, metaVisits: 36440, cpm: 19.1, ctr: 1.84, categories: { "Tops & Tees": 43400, "Hoodies & Outerwear": 83300, "Bottoms": 32600, "Accessories": 21750 } }
+        ],
+        categoryMeta: {
+          "Hoodies & Outerwear": { margin: 68.5, returnRate: 7.4, sellThrough: 84.2, avgPrice: 112 },
+          "Tops & Tees":         { margin: 72.0, returnRate: 5.1, sellThrough: 88.6, avgPrice: 54 },
+          "Bottoms":             { margin: 65.8, returnRate: 9.2, sellThrough: 76.4, avgPrice: 94 },
+          "Accessories":         { margin: 78.4, returnRate: 2.3, sellThrough: 91.0, avgPrice: 36 }
+        },
+        campaigns: [
+          { name: "Advantage+ Shopping (Broad Scaling)", funnel: "Prospecting", spend: 134500, orders: 4520, revenue: 415800 },
+          { name: "Seasonal Drop — Heavyweight Fleece", funnel: "Launch / Drop", spend: 68400, orders: 2390, revenue: 234200 },
+          { name: "Dynamic Product Ads (DPA) 14-Day", funnel: "Retargeting", spend: 46800, orders: 2180, revenue: 185300 },
+          { name: "Creator Whitelisting & Reels UGC", funnel: "Mid-Funnel", spend: 36500, orders: 1080, revenue: 86260 }
+        ],
+        products: [
+          { sku: "SC-HD-001", name: "Heavyweight Boxy Hoodie — Washed Black", category: "Hoodies & Outerwear", views: 68400, atcRate: 11.4, units: 2640, revenue: 295680, stockStatus: "Healthy (420 units)" },
+          { sku: "SC-TS-014", name: "Staff Co. Studio Puff-Print Tee — Off-White", category: "Tops & Tees", views: 74200, atcRate: 13.1, units: 3890, revenue: 210060, stockStatus: "Healthy (610 units)" },
+          { sku: "SC-BT-008", name: "Pleated Wide-Leg Work Pant — Charcoal", category: "Bottoms", views: 45900, atcRate: 8.9, units: 1620, revenue: 158760, stockStatus: "Low Stock (48 units)" },
+          { sku: "SC-HD-009", name: "Cropped Zip-Up Thermal Hoodie — Forest", category: "Hoodies & Outerwear", views: 39100, atcRate: 10.6, units: 1340, revenue: 158120, stockStatus: "Healthy (215 units)" },
+          { sku: "SC-TS-022", name: "Vintage Garment-Dyed Pocket Tee — Slate", category: "Tops & Tees", views: 52300, atcRate: 11.8, units: 2510, revenue: 130520, stockStatus: "Healthy (530 units)" },
+          { sku: "SC-BT-012", name: "Raw Hem Carpenter Denim — Vintage Indigo", category: "Bottoms", views: 48600, atcRate: 5.2, units: 940, revenue: 101520, stockStatus: "High Views / Low CVR" },
+          { sku: "SC-AC-003", name: "Embroidered Corduroy 6-Panel Cap — Navy", category: "Accessories", views: 31200, atcRate: 14.5, units: 2190, revenue: 83220, stockStatus: "Healthy (390 units)" },
+          { sku: "SC-OW-004", name: "Wool-Blend Varsity Bomber — Espresso", category: "Hoodies & Outerwear", views: 34800, atcRate: 4.8, units: 520, revenue: 85800, stockStatus: "Restock Needed (12)" },
+          { sku: "SC-AC-007", name: "Heavy Canvas Crossbody Tote — Natural", category: "Accessories", views: 24900, atcRate: 12.2, units: 1680, revenue: 63840, stockStatus: "Healthy (310 units)" },
+          { sku: "SC-TS-031", name: "Ribbed Knit Long-Sleeve Polo — Oatmeal", category: "Tops & Tees", views: 29400, atcRate: 5.9, units: 680, revenue: 46240, stockStatus: "Slow Mover" }
+        ]
+      },
+      hypergrowth: {
+        name: "Aggressive Paid Scaling Scenario",
+        monthly: [
+          { month: "Jan", visits: 48000, orders: 1180, revenue: 102660, discounts: 8200,  returns: 7100,  adSpend: 24000, metaRevenue: 67200,  metaVisits: 31000, cpm: 15.8, ctr: 1.80, categories: { "Tops & Tees": 30800, "Hoodies & Outerwear": 41000, "Bottoms": 22500, "Accessories": 8360 } },
+          { month: "Feb", visits: 51000, orders: 1260, revenue: 110880, discounts: 8900,  returns: 7600,  adSpend: 26500, metaRevenue: 73100,  metaVisits: 33200, cpm: 16.2, ctr: 1.82, categories: { "Tops & Tees": 35400, "Hoodies & Outerwear": 41000, "Bottoms": 25500, "Accessories": 8980 } },
+          { month: "Mar", visits: 62000, orders: 1580, revenue: 139040, discounts: 11000, returns: 9500,  adSpend: 33000, metaRevenue: 92400,  metaVisits: 41000, cpm: 16.9, ctr: 1.91, categories: { "Tops & Tees": 51400, "Hoodies & Outerwear": 43100, "Bottoms": 32000, "Accessories": 12540 } },
+          { month: "Apr", visits: 68500, orders: 1750, revenue: 152250, discounts: 12100, returns: 10400, adSpend: 37500, metaRevenue: 102000, metaVisits: 45800, cpm: 17.5, ctr: 1.94, categories: { "Tops & Tees": 63900, "Hoodies & Outerwear": 36500, "Bottoms": 36500, "Accessories": 15350 } },
+          { month: "May", visits: 74000, orders: 1910, revenue: 164260, discounts: 13200, returns: 11200, adSpend: 41000, metaRevenue: 111500, metaVisits: 49900, cpm: 18.0, ctr: 1.96, categories: { "Tops & Tees": 75500, "Hoodies & Outerwear": 31200, "Bottoms": 39400, "Accessories": 18160 } },
+          { month: "Jun", visits: 79500, orders: 2050, revenue: 174250, discounts: 14800, returns: 12100, adSpend: 44500, metaRevenue: 119200, metaVisits: 53800, cpm: 18.4, ctr: 1.91, categories: { "Tops & Tees": 85300, "Hoodies & Outerwear": 26100, "Bottoms": 41800, "Accessories": 21050 } },
+          { month: "Jul", visits: 72000, orders: 1830, revenue: 155550, discounts: 13500, returns: 10900, adSpend: 39500, metaRevenue: 104500, metaVisits: 48200, cpm: 17.9, ctr: 1.85, categories: { "Tops & Tees": 74600, "Hoodies & Outerwear": 24800, "Bottoms": 37300, "Accessories": 18850 } },
+          { month: "Aug", visits: 76000, orders: 1940, revenue: 168780, discounts: 14100, returns: 11800, adSpend: 42500, metaRevenue: 114200, metaVisits: 51100, cpm: 18.6, ctr: 1.88, categories: { "Tops & Tees": 70800, "Hoodies & Outerwear": 38800, "Bottoms": 40500, "Accessories": 18680 } },
+          { month: "Sep", visits: 84000, orders: 2190, revenue: 199290, discounts: 16200, returns: 13900, adSpend: 51000, metaRevenue: 136800, metaVisits: 57200, cpm: 19.5, ctr: 1.92, categories: { "Tops & Tees": 65700, "Hoodies & Outerwear": 69700, "Bottoms": 43800, "Accessories": 20090 } },
+          { month: "Oct", visits: 93000, orders: 2450, revenue: 230300, discounts: 19500, returns: 16100, adSpend: 59000, metaRevenue: 159500, metaVisits: 64100, cpm: 20.8, ctr: 1.95, categories: { "Tops & Tees": 64400, "Hoodies & Outerwear": 96700, "Bottoms": 46000, "Accessories": 23200 } },
+          { month: "Nov", visits: 112000, orders: 3020, revenue: 289920, discounts: 31800, returns: 21200, adSpend: 76000, metaRevenue: 204800, metaVisits: 78400, cpm: 23.9, ctr: 2.04, categories: { "Tops & Tees": 72400, "Hoodies & Outerwear": 130400, "Bottoms": 55000, "Accessories": 32120 } },
+          { month: "Dec", visits: 101000, orders: 2680, revenue: 268000, discounts: 22400, returns: 19400, adSpend: 68500, metaRevenue: 186400, metaVisits: 69200, cpm: 22.1, ctr: 1.90, categories: { "Tops & Tees": 64300, "Hoodies & Outerwear": 123200, "Bottoms": 48200, "Accessories": 32300 } }
+        ],
+        categoryMeta: {
+          "Hoodies & Outerwear": { margin: 67.2, returnRate: 8.1, sellThrough: 89.4, avgPrice: 114 },
+          "Tops & Tees":         { margin: 71.0, returnRate: 5.5, sellThrough: 92.1, avgPrice: 55 },
+          "Bottoms":             { margin: 64.5, returnRate: 9.8, sellThrough: 81.0, avgPrice: 96 },
+          "Accessories":         { margin: 77.8, returnRate: 2.6, sellThrough: 94.2, avgPrice: 37 }
+        },
+        campaigns: [
+          { name: "Advantage+ Shopping (Broad Scaling)", funnel: "Prospecting", spend: 284000, orders: 8620, revenue: 798400 },
+          { name: "Seasonal Drop — Heavyweight Fleece", funnel: "Launch / Drop", spend: 124000, orders: 3910, revenue: 382600 },
+          { name: "Dynamic Product Ads (DPA) 14-Day", funnel: "Retargeting", spend: 78000, orders: 3340, revenue: 284900 },
+          { name: "Creator Whitelisting & Reels UGC", funnel: "Mid-Funnel", spend: 57000, orders: 1580, revenue: 125500 }
+        ],
+        products: PRESET_DATASETS ? [] : [] // Cloned below
+      }
+    };
+    PRESET_DATASETS.hypergrowth.products = PRESET_DATASETS.standard.products.map(p => ({
+      ...p,
+      views: Math.round(p.views * 1.42),
+      units: Math.round(p.units * 1.45),
+      revenue: Math.round(p.revenue * 1.45)
+    }));
+
+    // =========================================================================
+    // 2. APPLICATION STATE & CHART INSTANCES
+    // =========================================================================
+    let currentDataset = JSON.parse(JSON.stringify(PRESET_DATASETS.standard));
+    let state = {
+      timeframe: '12m',
+      category: 'ALL',
+      corrX: 'adSpend',
+      corrY: 'revenue',
+      skuSearch: '',
+      skuSort: 'revenueDesc'
+    };
+
+    let charts = {
+      revVisits: null,
+      correlation: null,
+      categoryMonthly: null,
+      paidVsOrganic: null
+    };
+
+    // =========================================================================
+    // 3. FORMATTING & STATISTICAL HELPERS
+    // =========================================================================
+    const fmtCurrency = (val) => '$' + Math.round(val).toLocaleString('en-US');
+    const fmtCompactCurrency = (val) => {
+      if (Math.abs(val) >= 1000000) return '$' + (val / 1000000).toFixed(2) + 'M';
+      if (Math.abs(val) >= 1000) return '$' + (val / 1000).toFixed(1) + 'k';
+      return '$' + Math.round(val);
+    };
+    const fmtNumber = (val) => Math.round(val).toLocaleString('en-US');
+    const fmtPct = (val) => val.toFixed(2) + '%';
+
+    function showToast(message, isError = false) {
+      const banner = document.getElementById('toastBanner');
+      const icon = document.getElementById('toastIcon');
+      const text = document.getElementById('toastMessage');
+      text.textContent = message;
+      icon.className = `w-2.5 h-2.5 rounded-full ${isError ? 'bg-rose-400' : 'bg-emerald-400'}`;
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        banner.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        banner.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // Pearson correlation coefficient calculation
+    function calculatePearson(xArr, yArr) {
+      const n = xArr.length;
+      if (n < 2) return 0;
+      const meanX = xArr.reduce((a, b) => a + b, 0) / n;
+      const meanY = yArr.reduce((a, b) => a + b, 0) / n;
+      let num = 0, denX = 0, denY = 0;
+      for (let i = 0; i < n; i++) {
+        const dx = xArr[i] - meanX;
+        const dy = yArr[i] - meanY;
+        num += dx * dy;
+        denX += dx * dx;
+        denY += dy * dy;
+      }
+      const denom = Math.sqrt(denX * denY);
+      return denom === 0 ? 0 : num / denom;
+    }
+
+    // Filter monthly rows based on timeframe & category selection
+    function getFilteredMonthlyData() {
+      let rows = currentDataset.monthly;
+      if (state.timeframe === '6m') rows = rows.slice(-6);
+      else if (state.timeframe === 'q4') rows = rows.slice(9, 12);
+      else if (state.timeframe === 'q1') rows = rows.slice(0, 3);
+      else if (state.timeframe === 'q2') rows = rows.slice(3, 6);
+      else if (state.timeframe === 'q3') rows = rows.slice(6, 9);
+
+      return rows.map(r => {
+        const totalCatRev = Object.values(r.categories).reduce((a, b) => a + b, 0) || r.revenue;
+        const share = state.category === 'ALL' ? 1 : ((r.categories[state.category] || 0) / totalCatRev);
+
+        const rev = state.category === 'ALL' ? r.revenue : (r.categories[state.category] || 0);
+        const visits = Math.round(r.visits * share);
+        const orders = Math.max(1, Math.round(r.orders * share));
+        const discounts = Math.round(r.discounts * share);
+        const returns = Math.round(r.returns * share);
+        const adSpend = Math.round(r.adSpend * share);
+        const metaRevenue = Math.round(r.metaRevenue * share);
+        const metaVisits = Math.round(r.metaVisits * share);
+        const organicRevenue = Math.max(0, rev - metaRevenue);
+        const cvr = visits > 0 ? (orders / visits) * 100 : 0;
+        const aov = orders > 0 ? rev / orders : 0;
+        const roas = adSpend > 0 ? metaRevenue / adSpend : 0;
+        const returnRate = rev > 0 ? (returns / rev) * 100 : 0;
+        const catMargin = state.category === 'ALL' ? 70.2 : (currentDataset.categoryMeta[state.category]?.margin || 70.0);
+        const discountDrag = rev > 0 ? (discounts / rev) * 100 : 0;
+        const grossMarginPct = Math.max(30, catMargin - discountDrag * 0.6);
+
+        return {
+          ...r,
+          revenue: rev,
+          visits,
+          orders,
+          discounts,
+          returns,
+          adSpend,
+          metaRevenue,
+          metaVisits,
+          organicRevenue,
+          cvr,
+          aov,
+          roas,
+          returnRate,
+          grossMarginPct
+        };
+      });
+    }
+
+    // =========================================================================
+    // 4. RENDERING KPI CARDS, TABLES & CHARTS
+    // =========================================================================
+    function updateDashboard() {
+      const data = getFilteredMonthlyData();
+      if (!data.length) return;
+
+      // Update Filter Badges
+      const tfLabels = {
+        '12m': 'Full Year (Jan – Dec)',
+        '6m': 'Last 6 Months (Jul – Dec)',
+        'q4': 'Q4 Peak Season (Oct – Dec)',
+        'q1': 'Q1 Winter/Spring (Jan – Mar)',
+        'q2': 'Q2 Summer Drop (Apr – Jun)',
+        'q3': 'Q3 Fall Transition (Jul – Sep)'
+      };
+      document.getElementById('activeTimeframeBadge').textContent = tfLabels[state.timeframe] || state.timeframe;
+      document.getElementById('activeCategoryBadge').textContent = state.category === 'ALL' ? 'All Categories' : state.category;
+      document.getElementById('activeDatasetBadge').textContent = `Dataset: ${currentDataset.name}`;
+
+      // Aggregate KPIs
+      const totRev = data.reduce((s, d) => s + d.revenue, 0);
+      const totDiscounts = data.reduce((s, d) => s + d.discounts, 0);
+      const totReturns = data.reduce((s, d) => s + d.returns, 0);
+      const netSales = totRev - totDiscounts - totReturns;
+      const totOrders = data.reduce((s, d) => s + d.orders, 0);
+      const totVisits = data.reduce((s, d) => s + d.visits, 0);
+      const totAdSpend = data.reduce((s, d) => s + d.adSpend, 0);
+      const totMetaRev = data.reduce((s, d) => s + d.metaRevenue, 0);
+      const totMetaVisits = data.reduce((s, d) => s + d.metaVisits, 0);
+
+      const avgAov = totOrders > 0 ? totRev / totOrders : 0;
+      const avgCvr = totVisits > 0 ? (totOrders / totVisits) * 100 : 0;
+      const blendedMer = totAdSpend > 0 ? totRev / totAdSpend : 0;
+      const avgGrossMargin = data.reduce((s, d) => s + d.grossMarginPct, 0) / data.length;
+      const grossProfit = netSales * (avgGrossMargin / 100);
+      const contributionMargin = grossProfit - totAdSpend;
+      const contributionPct = totRev > 0 ? (contributionMargin / totRev) * 100 : 0;
+
+      // MoM Delta Calculations (Last month vs Previous month in slice)
+      const last = data[data.length - 1];
+      const prev = data.length > 1 ? data[data.length - 2] : last;
+
+      const calcMomPct = (curr, prior) => prior > 0 ? ((curr - prior) / prior) * 100 : 0;
+      const revMom = calcMomPct(last.revenue, prev.revenue);
+      const ordMom = calcMomPct(last.orders, prev.orders);
+      const visMom = calcMomPct(last.visits, prev.visits);
+      const lastMer = last.adSpend > 0 ? last.revenue / last.adSpend : 0;
+      const prevMer = prev.adSpend > 0 ? prev.revenue / prev.adSpend : 0;
+      const merDiff = lastMer - prevMer;
+
+      const styleMomBadge = (elId, val, suffix = '% MoM', isMultiplier = false) => {
+        const el = document.getElementById(elId);
+        const sign = val >= 0 ? '+' : '';
+        el.textContent = `${sign}${isMultiplier ? val.toFixed(2) : val.toFixed(1)}${suffix}`;
+        if (val >= 0) {
+          el.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700';
+        } else {
+          el.className = 'inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700';
+        }
+      };
+
+      document.getElementById('kpiRevenue').textContent = fmtCurrency(totRev);
+      document.getElementById('kpiNetSales').textContent = fmtCurrency(netSales);
+      styleMomBadge('kpiRevenueMom', revMom);
+
+      document.getElementById('kpiOrders').textContent = fmtNumber(totOrders);
+      document.getElementById('kpiAov').textContent = '$' + avgAov.toFixed(2);
+      styleMomBadge('kpiOrdersMom', ordMom);
+
+      document.getElementById('kpiVisits').textContent = fmtNumber(totVisits);
+      document.getElementById('kpiCvr').textContent = fmtPct(avgCvr);
+      styleMomBadge('kpiVisitsMom', visMom);
+
+      document.getElementById('kpiMer').textContent = blendedMer.toFixed(2) + 'x';
+      document.getElementById('kpiContribution').textContent = `${fmtCurrency(contributionMargin)} (${contributionPct.toFixed(1)}%)`;
+      styleMomBadge('kpiMerMom', merDiff, 'x MoM', true);
+
+      // Update Facebook Ads KPI Strip
+      const metaRoas = totAdSpend > 0 ? totMetaRev / totAdSpend : 0;
+      const estMetaOrders = Math.round(totOrders * (totRev > 0 ? totMetaRev / totRev : 0.6));
+      const metaCpa = estMetaOrders > 0 ? totAdSpend / estMetaOrders : 0;
+      const paidTrafficShare = totVisits > 0 ? (totMetaVisits / totVisits) * 100 : 0;
+      const avgCtr = data.reduce((s, d) => s + (d.ctr || 1.84), 0) / data.length;
+      const avgCpm = data.reduce((s, d) => s + (d.cpm || 16.4), 0) / data.length;
+
+      document.getElementById('metaSpend').textContent = fmtCurrency(totAdSpend);
+      document.getElementById('metaSpendShare').textContent = `${totRev > 0 ? ((totAdSpend / totRev) * 100).toFixed(1) : 0}% of Gross Rev`;
+      document.getElementById('metaRev').textContent = fmtCurrency(totMetaRev);
+      document.getElementById('metaRevShare').textContent = `${totRev > 0 ? ((totMetaRev / totRev) * 100).toFixed(1) : 0}% of Total Sales`;
+      document.getElementById('metaRoas').textContent = metaRoas.toFixed(2) + 'x';
+      document.getElementById('metaCpa').textContent = '$' + metaCpa.toFixed(2);
+      document.getElementById('metaPurchases').textContent = `${fmtNumber(estMetaOrders)} Ad Orders`;
+      document.getElementById('metaTrafficShare').textContent = paidTrafficShare.toFixed(1) + '%';
+      document.getElementById('metaVisits').textContent = `${fmtNumber(totMetaVisits)} Paid Visits`;
+      document.getElementById('metaCtr').textContent = avgCtr.toFixed(2) + '%';
+      document.getElementById('metaCpm').textContent = `CPM: $${avgCpm.toFixed(2)}`;
+
+      // Render Charts & Tables
+      renderRevVisitsChart(data);
+      renderCorrelationChart(data);
+      renderCategoryMonthlyChart(data);
+      renderPaidVsOrganicChart(data);
+      renderCampaignsTable(data);
+      renderCategoryTable(data);
+      renderSkuTable();
+    }
+
+    // Chart A: Revenue, Visits & Conversion Rate
+    function renderRevVisitsChart(data) {
+      const ctx = document.getElementById('revVisitsChart').getContext('2d');
+      if (charts.revVisits) charts.revVisits.destroy();
+
+      charts.revVisits = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.map(d => d.month),
+          datasets: [
+            {
+              label: 'Gross Revenue ($)',
+              data: data.map(d => d.revenue),
+              backgroundColor: '#0F172A',
+              borderRadius: 6,
+              order: 3,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Store Visits',
+              data: data.map(d => d.visits),
+              type: 'line',
+              borderColor: '#6366F1',
+              backgroundColor: '#6366F1',
+              borderWidth: 2.5,
+              tension: 0.35,
+              pointRadius: 3.5,
+              order: 2,
+              yAxisID: 'y1'
+            },
+            {
+              label: 'Conversion Rate (%)',
+              data: data.map(d => Number(d.cvr.toFixed(2))),
+              type: 'line',
+              borderColor: '#10B981',
+              backgroundColor: '#10B981',
+              borderWidth: 2.5,
+              borderDash: [4, 4],
+              tension: 0.35,
+              pointRadius: 3.5,
+              order: 1,
+              yAxisID: 'y2'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => {
+                  if (ctx.datasetIndex === 0) return ` Revenue: ${fmtCurrency(ctx.raw)}`;
+                  if (ctx.datasetIndex === 1) return ` Visits: ${fmtNumber(ctx.raw)}`;
+                  return ` CVR: ${ctx.raw}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#64748B' } },
+            y: {
+              position: 'left',
+              grid: { color: '#F1F5F9' },
+              ticks: {
+                font: { size: 11 },
+                color: '#64748B',
+                callback: (val) => fmtCompactCurrency(val)
+              }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: {
+                font: { size: 11 },
+                color: '#6366F1',
+                callback: (val) => (val / 1000).toFixed(0) + 'k'
+              }
+            },
+            y2: {
+              display: false,
+              min: 1.5,
+              max: 4.0
+            }
+          }
+        }
+      });
+    }
+
+    // Chart B: Interactive Metric Correlation Explorer
+    function renderCorrelationChart(data) {
+      const metricDefs = {
+        adSpend:        { label: 'Facebook Ad Spend ($)', fmt: fmtCurrency },
+        visits:         { label: 'Store Visits', fmt: fmtNumber },
+        orders:         { label: 'Total Orders', fmt: fmtNumber },
+        aov:            { label: 'Average Order Value ($)', fmt: (v) => '$' + v.toFixed(2) },
+        discounts:      { label: 'Promo Discounts ($)', fmt: fmtCurrency },
+        returnRate:     { label: 'Return Rate (%)', fmt: (v) => v.toFixed(1) + '%' },
+        revenue:        { label: 'Total Gross Revenue ($)', fmt: fmtCurrency },
+        organicRevenue: { label: 'Organic / Direct Rev ($)', fmt: fmtCurrency },
+        cvr:            { label: 'Conversion Rate (%)', fmt: (v) => v.toFixed(2) + '%' },
+        grossMarginPct: { label: 'Gross Margin (%)', fmt: (v) => v.toFixed(1) + '%' },
+        roas:           { label: 'Meta ROAS (x)', fmt: (v) => v.toFixed(2) + 'x' }
+      };
+
+      const xKey = state.corrX;
+      const yKey = state.corrY;
+      const xVals = data.map(d => d[xKey]);
+      const yVals = data.map(d => d[yKey]);
+
+      const r = calculatePearson(xVals, yVals);
+      const rRounded = r.toFixed(2);
+      const badge = document.getElementById('correlationBadge');
+      badge.textContent = `r = ${rRounded}`;
+
+      let strengthLabel = 'Weak / Neutral Correlation';
+      let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+      if (r >= 0.7) {
+        strengthLabel = 'Strong Positive Correlation';
+        badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      } else if (r >= 0.35) {
+        strengthLabel = 'Moderate Positive Correlation';
+        badgeClass = 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      } else if (r <= -0.5) {
+        strengthLabel = 'Strong Inverse Correlation';
+        badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+      }
+      badge.className = `px-2.5 py-1 rounded-lg text-xs font-extrabold border ${badgeClass}`;
+
+      const directionText = r >= 0.35
+        ? `as ${metricDefs[xKey].label} increases, ${metricDefs[yKey].label} tends to move upward in tandem.`
+        : r <= -0.35
+        ? `higher ${metricDefs[xKey].label} puts downward pressure on ${metricDefs[yKey].label}.`
+        : `${metricDefs[xKey].label} and ${metricDefs[yKey].label} move relatively independently in this period.`;
+
+      document.getElementById('correlationInsight').innerHTML =
+        `<strong class="text-slate-900">${strengthLabel} (r = ${rRounded}):</strong> Across the active months, ${directionText}`;
+
+      const ctx = document.getElementById('correlationChart').getContext('2d');
+      if (charts.correlation) charts.correlation.destroy();
+
+      charts.correlation = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.map(d => d.month),
+          datasets: [
+            {
+              label: metricDefs[xKey].label,
+              data: xVals,
+              backgroundColor: 'rgba(99, 102, 241, 0.22)',
+              borderColor: '#6366F1',
+              borderWidth: 1.5,
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              label: metricDefs[yKey].label,
+              data: yVals,
+              type: 'line',
+              borderColor: '#0F172A',
+              backgroundColor: '#0F172A',
+              borderWidth: 2.5,
+              tension: 0.35,
+              pointRadius: 3,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: (ctx) => {
+                  const def = ctx.datasetIndex === 0 ? metricDefs[xKey] : metricDefs[yKey];
+                  return ` ${def.label}: ${def.fmt(ctx.raw)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10, weight: '600' }, color: '#64748B' } },
+            y: {
+              position: 'left',
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 10 }, color: '#6366F1', maxTicksLimit: 5 }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { font: { size: 10 }, color: '#0F172A', maxTicksLimit: 5 }
+            }
+          }
+        }
+      });
+    }
+
+    // Chart C: Monthly Revenue by Category
+    function renderCategoryMonthlyChart(data) {
+      const ctx = document.getElementById('categoryMonthlyChart').getContext('2d');
+      if (charts.categoryMonthly) charts.categoryMonthly.destroy();
+
+      const cats = [
+        { key: 'Hoodies & Outerwear', color: '#4F46E5' },
+        { key: 'Tops & Tees', color: '#10B981' },
+        { key: 'Bottoms', color: '#F59E0B' },
+        { key: 'Accessories', color: '#94A3B8' }
+      ];
+
+      const activeCats = state.category === 'ALL'
+        ? cats
+        : cats.filter(c => c.key === state.category);
+
+      charts.categoryMonthly = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.map(d => d.month),
+          datasets: activeCats.map(c => ({
+            label: c.key,
+            data: data.map(d => d.categories[c.key] || 0),
+            backgroundColor: c.color,
+            borderRadius: 4
+          }))
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${fmtCurrency(ctx.raw)}`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#64748B' } },
+            y: {
+              stacked: true,
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 11 }, color: '#64748B', callback: (v) => fmtCompactCurrency(v) }
+            }
+          }
+        }
+      });
+    }
+
+    // Chart D: Paid Social vs Organic/Direct Revenue
+    function renderPaidVsOrganicChart(data) {
+      const ctx = document.getElementById('paidVsOrganicChart').getContext('2d');
+      if (charts.paidVsOrganic) charts.paidVsOrganic.destroy();
+
+      charts.paidVsOrganic = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.map(d => d.month),
+          datasets: [
+            {
+              label: 'Meta Ads Attributed Revenue',
+              data: data.map(d => d.metaRevenue),
+              backgroundColor: '#4F46E5',
+              borderRadius: 4
+            },
+            {
+              label: 'Organic, Email & Direct Revenue',
+              data: data.map(d => d.organicRevenue),
+              backgroundColor: '#34D399',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => ` ${ctx.dataset.label}: ${fmtCurrency(ctx.raw)}`
+              }
+            }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#64748B' } },
+            y: {
+              stacked: true,
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 11 }, color: '#64748B', callback: (v) => fmtCompactCurrency(v) }
+            }
+          }
+        }
+      });
+    }
+
+    // Table 1: Meta Ads Campaigns
+    function renderCampaignsTable(data) {
+      const tbody = document.getElementById('campaignsTableBody');
+      // Scale campaign numbers proportionally to active timeframe
+      const fullYearSpend = currentDataset.monthly.reduce((s, m) => s + m.adSpend, 0) || 1;
+      const activeSpend = data.reduce((s, m) => s + m.adSpend, 0);
+      const scaleFactor = activeSpend / fullYearSpend;
+
+      tbody.innerHTML = currentDataset.campaigns.map(c => {
+        const spend = c.spend * scaleFactor;
+        const orders = Math.max(1, Math.round(c.orders * scaleFactor));
+        const rev = c.revenue * scaleFactor;
+        const cpa = spend / orders;
+        const roas = spend > 0 ? rev / spend : 0;
+        const roasBadge = roas >= 3.5
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : roas >= 2.8
+          ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+          : 'bg-amber-50 text-amber-700 border-amber-200';
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 pr-3">
+              <div class="font-semibold text-slate-900 text-xs sm:text-sm">${c.name}</div>
+              <div class="text-[11px] text-slate-500">${c.funnel}</div>
+            </td>
+            <td class="py-3 px-2 text-right font-medium text-slate-700">${fmtCurrency(spend)}</td>
+            <td class="py-3 px-2 text-right font-medium text-slate-700">${fmtNumber(orders)}</td>
+            <td class="py-3 px-2 text-right font-medium text-slate-700">$${cpa.toFixed(2)}</td>
+            <td class="py-3 pl-2 text-right">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${roasBadge}">${roas.toFixed(2)}x</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Table 2: Product Categories Summary
+    function renderCategoryTable(data) {
+      const tbody = document.getElementById('categoryTableBody');
+      const catNames = ["Hoodies & Outerwear", "Tops & Tees", "Bottoms", "Accessories"];
+
+      // Use unfiltered timeframe rows to compute full category comparison
+      let rawRows = currentDataset.monthly;
+      if (state.timeframe === '6m') rawRows = rawRows.slice(-6);
+      else if (state.timeframe === 'q4') rawRows = rawRows.slice(9, 12);
+      else if (state.timeframe === 'q1') rawRows = rawRows.slice(0, 3);
+      else if (state.timeframe === 'q2') rawRows = rawRows.slice(3, 6);
+      else if (state.timeframe === 'q3') rawRows = rawRows.slice(6, 9);
+
+      const catTotals = catNames.map(name => {
+        const rev = rawRows.reduce((s, r) => s + (r.categories[name] || 0), 0);
+        const meta = currentDataset.categoryMeta[name] || { margin: 68, returnRate: 6, sellThrough: 80, avgPrice: 75 };
+        const units = Math.round(rev / meta.avgPrice);
+        return { name, rev, units, ...meta };
+      });
+
+      const grandTotalRev = catTotals.reduce((s, c) => s + c.rev, 0) || 1;
+
+      tbody.innerHTML = catTotals.map(c => {
+        const sharePct = (c.rev / grandTotalRev) * 100;
+        const isSelected = state.category === c.name;
+        return `
+          <tr onclick="toggleCategoryFilter('${c.name}')" class="cursor-pointer transition ${isSelected ? 'bg-indigo-50/70' : 'hover:bg-slate-50'}">
+            <td class="py-3 pr-4 font-bold text-slate-900 flex items-center gap-2">
+              <span>${c.name}</span>
+              ${isSelected ? '<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-indigo-600 text-white">Active</span>' : ''}
+            </td>
+            <td class="py-3 px-3 text-right font-semibold text-slate-900">${fmtCurrency(c.rev)}</td>
+            <td class="py-3 px-3 text-right text-slate-600">${sharePct.toFixed(1)}%</td>
+            <td class="py-3 px-3 text-right text-slate-700">${fmtNumber(c.units)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-emerald-700">${c.margin.toFixed(1)}%</td>
+            <td class="py-3 px-3 text-right text-slate-600">${c.returnRate.toFixed(1)}%</td>
+            <td class="py-3 pl-3 text-right">
+              <div class="inline-flex items-center gap-2">
+                <div class="w-16 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-slate-900 rounded-full" style="width: ${c.sellThrough}%"></div>
+                </div>
+                <span class="text-xs font-semibold text-slate-700">${c.sellThrough.toFixed(0)}%</span>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.toggleCategoryFilter = function(catName) {
+      const sel = document.getElementById('categorySelect');
+      state.category = (state.category === catName) ? 'ALL' : catName;
+      sel.value = state.category;
+      updateDashboard();
+    };
+
+    // Table 3: SKU Merchandising Table
+    function renderSkuTable() {
+      const tbody = document.getElementById('skuTableBody');
+      let list = [...currentDataset.products];
+
+      if (state.category !== 'ALL') {
+        list = list.filter(p => p.category === state.category);
+      }
+      if (state.skuSearch.trim()) {
+        const q = state.skuSearch.toLowerCase();
+        list = list.filter(p => p.name.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q));
+      }
+
+      // Scale SKU metrics roughly to selected timeframe
+      const tfScale = state.timeframe === '12m' ? 1 : state.timeframe === '6m' ? 0.55 : 0.26;
+
+      list.sort((a, b) => {
+        if (state.skuSort === 'revenueDesc') return b.revenue - a.revenue;
+        if (state.skuSort === 'revenueAsc') return a.revenue - b.revenue;
+        if (state.skuSort === 'atcDesc') return b.atcRate - a.atcRate;
+        if (state.skuSort === 'viewsDesc') return b.views - a.views;
+        if (state.skuSort === 'cvrAsc') return (a.units / a.views) - (b.units / b.views);
+        return 0;
+      });
+
+      tbody.innerHTML = list.map(p => {
+        const views = Math.round(p.views * tfScale);
+        const units = Math.max(1, Math.round(p.units * tfScale));
+        const rev = Math.round(p.revenue * tfScale);
+
+        let badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        if (p.stockStatus.includes('Low') || p.stockStatus.includes('Restock')) {
+          badgeClass = 'bg-amber-50 text-amber-700 border-amber-200';
+        } else if (p.stockStatus.includes('High Views') || p.stockStatus.includes('Slow')) {
+          badgeClass = 'bg-rose-50 text-rose-700 border-rose-200';
+        }
+
+        return `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="py-3 pr-3">
+              <div class="font-semibold text-slate-900">${p.name}</div>
+              <div class="text-[11px] font-mono text-slate-400">${p.sku}</div>
+            </td>
+            <td class="py-3 px-2 text-xs text-slate-600">${p.category}</td>
+            <td class="py-3 px-2 text-right text-slate-700">${fmtNumber(views)}</td>
+            <td class="py-3 px-2 text-right font-semibold ${p.atcRate >= 10 ? 'text-emerald-700' : 'text-amber-700'}">${p.atcRate.toFixed(1)}%</td>
+            <td class="py-3 px-2 text-right text-slate-700">${fmtNumber(units)}</td>
+            <td class="py-3 px-2 text-right font-bold text-slate-900">${fmtCurrency(rev)}</td>
+            <td class="py-3 pl-2 text-right">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">${p.stockStatus}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. ASK GEMINI AI ANALYST INTEGRATION (gemini-2.5-flash)
+    // =========================================================================
+    function formatSimpleMarkdown(md) {
+      // Safe HTML escaping then lightweight Markdown formatting
+      let html = md
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      // Headings
+      html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+      html = html.replace(/^## (.*$)/gim, '<h3>$1</h3>');
+      // Bold & inline code
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // Bullet lists
+      html = html.replace(/^\s*[-*]\s+(.*)$/gim, '<li>$1</li>');
+      html = html.replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>');
+      // Paragraphs
+      html = html.split('\n\n').map(block => {
+        if (block.startsWith('<h3>') || block.startsWith('<ul>')) return block;
+        return `<p>${block.replace(/\n/g, '<br/>')}</p>`;
+      }).join('');
+
+      return html;
+    }
+
+    async function queryGeminiAnalyst(userQuestion) {
+      const initialEl = document.getElementById('geminiInitialState');
+      const loadingEl = document.getElementById('geminiLoadingState');
+      const responseEl = document.getElementById('geminiResponseContent');
+      const submitBtn = document.getElementById('geminiSubmitBtn');
+
+      initialEl.classList.add('hidden');
+      responseEl.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+      submitBtn.disabled = true;
+
+      // Build concise grounded context from live dashboard state
+      const activeMonthly = getFilteredMonthlyData();
+      const contextSnapshot = {
+        brand: "Staff Co. (Shopify Apparel Brand)",
+        activeTimeframe: state.timeframe,
+        activeCategoryFilter: state.category,
+        monthlyMetrics: activeMonthly.map(m => ({
+          month: m.month,
+          visits: m.visits,
+          orders: m.orders,
+          cvrPct: Number(m.cvr.toFixed(2)),
+          revenue: m.revenue,
+          aov: Number(m.aov.toFixed(2)),
+          adSpend: m.adSpend,
+          metaRevenue: m.metaRevenue,
+          organicRevenue: m.organicRevenue,
+          metaRoas: Number(m.roas.toFixed(2)),
+          categories: m.categories
+        })),
+        categoryUnitEconomics: currentDataset.categoryMeta,
+        metaCampaigns: currentDataset.campaigns,
+        products: currentDataset.products
+      };
+
+      const systemInstruction = `You are the Senior E-Commerce Growth & Merchandising Data Analyst for "Staff Co.", a contemporary clothing brand on Shopify.
+Analyze the provided JSON dashboard snapshot accurately. Reference exact numbers, percentages, SKU names, and correlations from the dataset.
+Keep your answer concise, structured with short headings and bullet points, and conclude with 2 concrete, high-ROI action items for the founder.`;
+
+      const fullPrompt = `DASHBOARD DATA SNAPSHOT:\n${JSON.stringify(contextSnapshot)}\n\nFOUNDER QUESTION:\n${userQuestion}`;
+
+      const userKey = document.getElementById('customApiKeyInput').value.trim();
+      const apiKey = userKey || ""; // Canvas injects key automatically when empty string
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: fullPrompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      // Exponential backoff fetch
+      let attempt = 0;
+      const maxRetries = 3;
+      let resultText = null;
+      let errorMsg = null;
+
+      while (attempt <= maxRetries) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.error?.message || `HTTP ${res.status}`);
+          }
+
+          const json = await res.json();
+          resultText = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!resultText) throw new Error("Empty response from Gemini.");
+          break;
+        } catch (err) {
+          errorMsg = err.message;
+          if (attempt === maxRetries) break;
+          await new Promise(r => setTimeout(r, Math.pow(2, attempt) * 1000));
+          attempt++;
+        }
+      }
+
+      loadingEl.classList.add('hidden');
+      submitBtn.disabled = false;
+      responseEl.classList.remove('hidden');
+
+      if (resultText) {
+        responseEl.innerHTML = formatSimpleMarkdown(resultText);
+      } else {
+        responseEl.innerHTML = `
+          <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
+            <strong>Unable to reach Gemini API:</strong> ${errorMsg}. If you are running this file outside Gemini Canvas, click <strong>API Key Settings</strong> above and paste a valid Google AI Studio API key.
+          </div>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & CSV/JSON DATA IMPORT HANDLERS
+    // =========================================================================
+    document.getElementById('timeframeSelect').addEventListener('change', (e) => {
+      state.timeframe = e.target.value;
+      updateDashboard();
+    });
+
+    document.getElementById('categorySelect').addEventListener('change', (e) => {
+      state.category = e.target.value;
+      updateDashboard();
+    });
+
+    document.getElementById('corrMetricX').addEventListener('change', (e) => {
+      state.corrX = e.target.value;
+      renderCorrelationChart(getFilteredMonthlyData());
+    });
+
+    document.getElementById('corrMetricY').addEventListener('change', (e) => {
+      state.corrY = e.target.value;
+      renderCorrelationChart(getFilteredMonthlyData());
+    });
+
+    document.getElementById('skuSearchInput').addEventListener('input', (e) => {
+      state.skuSearch = e.target.value;
+      renderSkuTable();
+    });
+
+    document.getElementById('skuSortSelect').addEventListener('change', (e) => {
+      state.skuSort = e.target.value;
+      renderSkuTable();
+    });
+
+    // Gemini Analyst Form & Chips
+    document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
+      document.getElementById('apiKeyDrawer').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.prompt-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.textContent.trim();
+        document.getElementById('geminiPromptInput').value = q;
+        queryGeminiAnalyst(q);
+      });
+    });
+
+    document.getElementById('geminiChatForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = document.getElementById('geminiPromptInput').value.trim();
+      if (q) queryGeminiAnalyst(q);
+    });
+
+    // Data Import Modal Controls
+    const modal = document.getElementById('dataModal');
+    const closeModal = () => modal.classList.add('hidden');
+    document.getElementById('openDataModalBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('closeDataModalBtn').addEventListener('click', closeModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.preset;
+        currentDataset = JSON.parse(JSON.stringify(PRESET_DATASETS[key]));
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.className = 'preset-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white transition';
+        });
+        btn.className = 'preset-btn text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition';
+        updateDashboard();
+        closeModal();
+        showToast(`Loaded dataset: ${currentDataset.name}`);
+      });
+    });
+
+    document.getElementById('loadCsvTemplateBtn').addEventListener('click', () => {
+      document.getElementById('customDataTextarea').value =
+`month,visits,orders,revenue,discounts,returns,adSpend,metaRevenue,metaVisits
+Jan,41000,1050,92400,7200,6100,18000,56400,24000
+Feb,39500,1010,88880,6800,5900,17200,53900,23100
+Mar,47200,1280,112640,8100,7300,21000,68500,28200
+Apr,51800,1410,122670,8900,7800,23200,75100,31000
+May,55400,1520,130720,9500,8200,24800,80900,33400
+Jun,59100,1640,139400,10800,8900,26500,86400,35900`;
+    });
+
+    document.getElementById('applyCustomDataBtn').addEventListener('click', () => {
+      const raw = document.getElementById('customDataTextarea').value.trim();
+      if (!raw) {
+        showToast('Please paste CSV or JSON data first.', true);
+        return;
+      }
+
+      try {
+        let parsedRows = [];
+        if (raw.startsWith('[')) {
+          parsedRows = JSON.parse(raw);
+        } else {
+          const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+          const headers = lines[0].split(',').map(h => h.trim());
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(',').map(c => c.trim());
+            const obj = {};
+            headers.forEach((h, idx) => {
+              obj[h] = h === 'month' ? cols[idx] : Number(cols[idx]) || 0;
+            });
+            parsedRows.push(obj);
+          }
+        }
+
+        if (!parsedRows.length || !parsedRows[0].month) {
+          throw new Error('Invalid format');
+        }
+
+        currentDataset.name = 'Custom Imported Export';
+        currentDataset.monthly = parsedRows.map(r => ({
+          month: r.month,
+          visits: Number(r.visits) || 0,
+          orders: Number(r.orders) || 0,
+          revenue: Number(r.revenue) || 0,
+          discounts: Number(r.discounts) || 0,
+          returns: Number(r.returns) || 0,
+          adSpend: Number(r.adSpend) || 0,
+          metaRevenue: Number(r.metaRevenue) || 0,
+          metaVisits: Number(r.metaVisits) || 0,
+          cpm: 16.5,
+          ctr: 1.85,
+          categories: r.categories || {
+            "Hoodies & Outerwear": Math.round((Number(r.revenue) || 0) * 0.36),
+            "Tops & Tees": Math.round((Number(r.revenue) || 0) * 0.34),
+            "Bottoms": Math.round((Number(r.revenue) || 0) * 0.20),
+            "Accessories": Math.round((Number(r.revenue) || 0) * 0.10)
+          }
+        }));
+
+        state.timeframe = '12m';
+        document.getElementById('timeframeSelect').value = '12m';
+        updateDashboard();
+        closeModal();
+        showToast(`Successfully imported ${parsedRows.length} months of custom data!`);
+      } catch (err) {
+        showToast('Could not parse data. Check CSV headers or JSON syntax.', true);
+      }
+    });
+
+    // Initialize Dashboard on Window Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDashboard();
+    });
+  </script>
+</body>
+</html>
