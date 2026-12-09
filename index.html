@@ -10,8 +10,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js -->
+  <!-- Chart.js (Primary CDN + Reliable Fallback) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    if (typeof window.Chart === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"><\/script>');
+    }
+  </script>
   <script>
     tailwind.config = {
       theme: {
@@ -269,8 +274,8 @@
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>CVR %</span>
             </div>
           </div>
-          <div class="relative w-full h-[300px] sm:h-[330px]">
-            <canvas id="revVisitsChart"></canvas>
+          <div class="relative w-full h-[300px] sm:h-[330px]" style="position: relative; height: 315px; width: 100%; min-height: 280px;">
+            <canvas id="revVisitsChart" style="display: block; width: 100%; height: 100%;"></canvas>
           </div>
         </div>
 
@@ -313,8 +318,8 @@
               </div>
             </div>
 
-            <div class="relative w-full h-[210px]">
-              <canvas id="correlationChart"></canvas>
+            <div class="relative w-full h-[210px]" style="position: relative; height: 220px; width: 100%; min-height: 210px;">
+              <canvas id="correlationChart" style="display: block; width: 100%; height: 100%;"></canvas>
             </div>
           </div>
 
@@ -341,8 +346,8 @@
             <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-400"></span>Accessories</span>
           </div>
         </div>
-        <div class="relative w-full h-[270px] sm:h-[300px]">
-          <canvas id="categoryMonthlyChart"></canvas>
+        <div class="relative w-full h-[270px] sm:h-[300px]" style="position: relative; height: 290px; width: 100%; min-height: 270px;">
+          <canvas id="categoryMonthlyChart" style="display: block; width: 100%; height: 100%;"></canvas>
         </div>
       </div>
     </section>
@@ -407,20 +412,29 @@
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>Organic / Direct</span>
             </div>
           </div>
-          <div class="relative w-full h-[270px]">
-            <canvas id="paidVsOrganicChart"></canvas>
+          <div class="relative w-full h-[270px]" style="position: relative; height: 280px; width: 100%; min-height: 260px;">
+            <canvas id="paidVsOrganicChart" style="display: block; width: 100%; height: 100%;"></canvas>
           </div>
         </div>
 
         <!-- Meta Ads Campaign Funnel Breakdown Table (6 cols) -->
         <div class="card-surface p-5 sm:p-6 lg:col-span-6 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
                 <h3 class="text-base font-bold text-slate-900">Meta Campaign Funnel Breakdown</h3>
-                <p class="text-xs text-slate-500">Performance across Prospecting, Retargeting, and Drop Campaigns</p>
+                <p class="text-xs text-slate-500">12-month campaign performance dynamically filtered by Date Range & Category</p>
               </div>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">7-Day Click / 1-Day View</span>
+              <div class="flex items-center gap-2">
+                <select id="campaignFunnelFilter" class="text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none">
+                  <option value="ALL">All Funnel Stages</option>
+                  <option value="Prospecting">Prospecting</option>
+                  <option value="Launch / Drop">Launch / Drop</option>
+                  <option value="Mid-Funnel">Mid-Funnel</option>
+                  <option value="Retargeting">Retargeting</option>
+                </select>
+                <span class="hidden sm:inline-block text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">7d Click / 1d View</span>
+              </div>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse">
@@ -439,9 +453,52 @@
               </table>
             </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>Tip: Retargeting DPA delivers highest ROAS, while Advantage+ drives top-of-funnel volume.</span>
+            <button id="toggleFullCampaignTableBtn" type="button" class="font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
+              <span id="toggleFullCampaignTableText">Show Full Delivery & Funnel Metrics</span>
+              <svg id="toggleFullCampaignChevron" class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
           </div>
+        </div>
+      </div>
+
+      <!-- Expandable Detailed Meta Ads Campaign Performance Matrix -->
+      <div id="detailedCampaignsCard" class="hidden card-surface p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Detailed Meta Ads Campaign Delivery & Conversion Breakdown</h3>
+            <p class="text-xs text-slate-500">Full upper-to-lower funnel metrics aggregated across your active Date Range & Category filter</p>
+          </div>
+          <span id="detailedCampaignRangeBadge" class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">
+            Showing 6 Active Campaigns
+          </span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse whitespace-nowrap">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 pr-3">Campaign Name</th>
+                <th class="py-2.5 px-2">Objective / Stage</th>
+                <th class="py-2.5 px-2">Primary Category</th>
+                <th class="py-2.5 px-2 text-right">Spend</th>
+                <th class="py-2.5 px-2 text-right">Impressions</th>
+                <th class="py-2.5 px-2 text-right">Reach</th>
+                <th class="py-2.5 px-2 text-right">Link Clicks</th>
+                <th class="py-2.5 px-2 text-right">CTR</th>
+                <th class="py-2.5 px-2 text-right">CPC</th>
+                <th class="py-2.5 px-2 text-right">Add to Carts</th>
+                <th class="py-2.5 px-2 text-right">Purchases</th>
+                <th class="py-2.5 px-2 text-right">CPA</th>
+                <th class="py-2.5 px-2 text-right">Meta Rev</th>
+                <th class="py-2.5 px-2 text-right">ROAS</th>
+                <th class="py-2.5 pl-2 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody id="detailedCampaignsTableBody" class="divide-y divide-slate-100 text-xs">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -662,7 +719,7 @@
             <button id="loadCsvTemplateBtn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Insert CSV Template</button>
           </div>
           <p class="text-[11px] text-slate-500 mb-2">
-            CSV columns: <code class="bg-slate-100 px-1 rounded">month,visits,orders,revenue,discounts,returns,adSpend,metaRevenue,metaVisits</code>
+            CSV columns: <code class="bg-slate-100 px-1 rounded">month,visits,orders,revenue,discounts,returns,adSpend,metaRevenue,metaVisits</code> (or paste JSON with <code class="bg-slate-100 px-1 rounded">campaigns</code> array)
           </p>
           <textarea
             id="customDataTextarea"
@@ -715,10 +772,138 @@
           "Accessories":         { margin: 78.4, returnRate: 2.3, sellThrough: 91.0, avgPrice: 36 }
         },
         campaigns: [
-          { name: "Advantage+ Shopping (Broad Scaling)", funnel: "Prospecting", spend: 134500, orders: 4520, revenue: 415800 },
-          { name: "Seasonal Drop — Heavyweight Fleece", funnel: "Launch / Drop", spend: 68400, orders: 2390, revenue: 234200 },
-          { name: "Dynamic Product Ads (DPA) 14-Day", funnel: "Retargeting", spend: 46800, orders: 2180, revenue: 185300 },
-          { name: "Creator Whitelisting & Reels UGC", funnel: "Mid-Funnel", spend: 36500, orders: 1080, revenue: 86260 }
+          {
+            id: "CAMP-01",
+            name: "Advantage+ Shopping — Evergreen Core",
+            funnel: "Prospecting",
+            objective: "Sales (Advantage+)",
+            primaryCategory: "ALL",
+            status: "Active",
+            monthly: [
+              { month: "Jan", spend: 6800,  impressions: 465000, reach: 288000, clicks: 8370,  atc: 920,  orders: 235, revenue: 20450 },
+              { month: "Feb", spend: 6500,  impressions: 442000, reach: 274000, clicks: 8040,  atc: 885,  orders: 226, revenue: 19660 },
+              { month: "Mar", spend: 8100,  impressions: 532000, reach: 330000, clicks: 9950,  atc: 1110, orders: 289, revenue: 25140 },
+              { month: "Apr", spend: 8900,  impressions: 574000, reach: 356000, clicks: 10960, atc: 1220, orders: 320, revenue: 27840 },
+              { month: "May", spend: 9600,  impressions: 605000, reach: 375000, clicks: 11680, atc: 1310, orders: 348, revenue: 30280 },
+              { month: "Jun", spend: 10400, impressions: 646000, reach: 400000, clicks: 12270, atc: 1375, orders: 372, revenue: 32360 },
+              { month: "Jul", spend: 9200,  impressions: 586000, reach: 363000, clicks: 10780, atc: 1190, orders: 325, revenue: 28280 },
+              { month: "Aug", spend: 9500,  impressions: 582000, reach: 361000, clicks: 10650, atc: 1180, orders: 334, revenue: 29060 },
+              { month: "Sep", spend: 11100, impressions: 653000, reach: 405000, clicks: 12280, atc: 1390, orders: 398, revenue: 35420 },
+              { month: "Oct", spend: 12600, impressions: 704000, reach: 436000, clicks: 13520, atc: 1555, orders: 452, revenue: 41130 },
+              { month: "Nov", spend: 16200, impressions: 790000, reach: 490000, clicks: 15800, atc: 1860, orders: 568, revenue: 52260 },
+              { month: "Dec", spend: 15600, impressions: 812000, reach: 503000, clicks: 15100, atc: 1750, orders: 528, revenue: 49100 }
+            ]
+          },
+          {
+            id: "CAMP-02",
+            name: "Seasonal Drop — Heavyweight Fleece",
+            funnel: "Launch / Drop",
+            objective: "Conversions (CBO)",
+            primaryCategory: "Hoodies & Outerwear",
+            status: "Active",
+            monthly: [
+              { month: "Jan", spend: 3100, impressions: 212000, reach: 138000, clicks: 3920,  atc: 460,  orders: 112, revenue: 11870 },
+              { month: "Feb", spend: 2800, impressions: 190000, reach: 124000, clicks: 3550,  atc: 415,  orders: 101, revenue: 10710 },
+              { month: "Mar", spend: 3200, impressions: 210000, reach: 136000, clicks: 3990,  atc: 455,  orders: 114, revenue: 11970 },
+              { month: "Apr", spend: 2900, impressions: 186000, reach: 121000, clicks: 3480,  atc: 385,  orders: 98,  revenue: 10090 },
+              { month: "May", spend: 2700, impressions: 169000, reach: 110000, clicks: 3120,  atc: 340,  orders: 88,  revenue: 8980 },
+              { month: "Jun", spend: 2500, impressions: 154000, reach: 100000, clicks: 2790,  atc: 300,  orders: 79,  revenue: 7980 },
+              { month: "Jul", spend: 2400, impressions: 151000, reach: 98000,  clicks: 2680,  atc: 285,  orders: 76,  revenue: 7680 },
+              { month: "Aug", spend: 3400, impressions: 207000, reach: 135000, clicks: 3810,  atc: 435,  orders: 116, revenue: 12180 },
+              { month: "Sep", spend: 5400, impressions: 318000, reach: 207000, clicks: 6140,  atc: 730,  orders: 196, revenue: 21170 },
+              { month: "Oct", spend: 7100, impressions: 396000, reach: 257000, clicks: 7760,  atc: 945,  orders: 262, revenue: 28820 },
+              { month: "Nov", spend: 9400, impressions: 458000, reach: 298000, clicks: 9340,  atc: 1180, orders: 348, revenue: 38980 },
+              { month: "Dec", spend: 9100, impressions: 472000, reach: 307000, clicks: 9060,  atc: 1130, orders: 332, revenue: 37520 }
+            ]
+          },
+          {
+            id: "CAMP-03",
+            name: "Retargeting DPA — Cart & ViewContent",
+            funnel: "Retargeting",
+            objective: "Catalog Sales (DPA)",
+            primaryCategory: "ALL",
+            status: "Active",
+            monthly: [
+              { month: "Jan", spend: 2400, impressions: 135000, reach: 54000,  clicks: 3110, atc: 495,  orders: 134, revenue: 11390 },
+              { month: "Feb", spend: 2300, impressions: 128000, reach: 51000,  clicks: 2980, atc: 475,  orders: 129, revenue: 10970 },
+              { month: "Mar", spend: 2800, impressions: 152000, reach: 61000,  clicks: 3620, atc: 580,  orders: 161, revenue: 13690 },
+              { month: "Apr", spend: 3100, impressions: 165000, reach: 66000,  clicks: 3960, atc: 635,  orders: 179, revenue: 15220 },
+              { month: "May", spend: 3400, impressions: 178000, reach: 71000,  clicks: 4310, atc: 690,  orders: 196, revenue: 16660 },
+              { month: "Jun", spend: 3700, impressions: 191000, reach: 76000,  clicks: 4580, atc: 735,  orders: 209, revenue: 17770 },
+              { month: "Jul", spend: 3300, impressions: 174000, reach: 70000,  clicks: 4110, atc: 655,  orders: 184, revenue: 15640 },
+              { month: "Aug", spend: 3300, impressions: 168000, reach: 67000,  clicks: 3980, atc: 635,  orders: 181, revenue: 15390 },
+              { month: "Sep", spend: 3700, impressions: 181000, reach: 72000,  clicks: 4360, atc: 705,  orders: 206, revenue: 17920 },
+              { month: "Oct", spend: 4100, impressions: 191000, reach: 76000,  clicks: 4680, atc: 765,  orders: 229, revenue: 20150 },
+              { month: "Nov", spend: 5100, impressions: 208000, reach: 83000,  clicks: 5300, atc: 890,  orders: 282, revenue: 25100 },
+              { month: "Dec", spend: 4900, impressions: 213000, reach: 85000,  clicks: 5150, atc: 855,  orders: 268, revenue: 24120 }
+            ]
+          },
+          {
+            id: "CAMP-04",
+            name: "Creator UGC — Streetwear Fit Reels",
+            funnel: "Mid-Funnel",
+            objective: "Partnership Ads",
+            primaryCategory: "Tops & Tees",
+            status: "Active",
+            monthly: [
+              { month: "Jan", spend: 1700, impressions: 124000, reach: 84000,  clicks: 2480, atc: 265, orders: 64,  revenue: 5120 },
+              { month: "Feb", spend: 1700, impressions: 122000, reach: 83000,  clicks: 2490, atc: 270, orders: 65,  revenue: 5200 },
+              { month: "Mar", spend: 2300, impressions: 158000, reach: 107000, clicks: 3350, atc: 375, orders: 92,  revenue: 7360 },
+              { month: "Apr", spend: 2800, impressions: 188000, reach: 128000, clicks: 4060, atc: 465, orders: 115, revenue: 9200 },
+              { month: "May", spend: 3300, impressions: 216000, reach: 147000, clicks: 4750, atc: 550, orders: 138, revenue: 11040 },
+              { month: "Jun", spend: 3800, impressions: 245000, reach: 167000, clicks: 5340, atc: 620, orders: 158, revenue: 12640 },
+              { month: "Jul", spend: 3300, impressions: 218000, reach: 148000, clicks: 4620, atc: 530, orders: 133, revenue: 10640 },
+              { month: "Aug", spend: 2900, impressions: 185000, reach: 126000, clicks: 3890, atc: 440, orders: 112, revenue: 9070 },
+              { month: "Sep", spend: 2600, impressions: 159000, reach: 108000, clicks: 3340, atc: 370, orders: 96,  revenue: 7870 },
+              { month: "Oct", spend: 2500, impressions: 145000, reach: 99000,  clicks: 3060, atc: 335, orders: 89,  revenue: 7390 },
+              { month: "Nov", spend: 3000, impressions: 152000, reach: 103000, clicks: 3310, atc: 375, orders: 104, revenue: 8740 },
+              { month: "Dec", spend: 2700, impressions: 146000, reach: 99000,  clicks: 3010, atc: 335, orders: 92,  revenue: 7820 }
+            ]
+          },
+          {
+            id: "CAMP-05",
+            name: "Lookalike 1% — High LTV Buyers",
+            funnel: "Prospecting",
+            objective: "Sales (ABO)",
+            primaryCategory: "Bottoms",
+            status: "Active",
+            monthly: [
+              { month: "Jan", spend: 1500, impressions: 102000, reach: 69000,  clicks: 1710, atc: 195, orders: 49,  revenue: 4750 },
+              { month: "Feb", spend: 1450, impressions: 97000,  reach: 66000,  clicks: 1650, atc: 190, orders: 48,  revenue: 4660 },
+              { month: "Mar", spend: 1750, impressions: 112000, reach: 76000,  clicks: 1960, atc: 225, orders: 58,  revenue: 5630 },
+              { month: "Apr", spend: 1950, impressions: 122000, reach: 83000,  clicks: 2170, atc: 250, orders: 65,  revenue: 6310 },
+              { month: "May", spend: 2150, impressions: 131000, reach: 89000,  clicks: 2360, atc: 275, orders: 72,  revenue: 6980 },
+              { month: "Jun", spend: 2350, impressions: 141000, reach: 96000,  clicks: 2480, atc: 290, orders: 77,  revenue: 7470 },
+              { month: "Jul", spend: 2050, impressions: 126000, reach: 86000,  clicks: 2170, atc: 250, orders: 66,  revenue: 6400 },
+              { month: "Aug", spend: 1950, impressions: 116000, reach: 79000,  clicks: 1980, atc: 230, orders: 62,  revenue: 6080 },
+              { month: "Sep", spend: 1850, impressions: 106000, reach: 72000,  clicks: 1840, atc: 215, orders: 59,  revenue: 5840 },
+              { month: "Oct", spend: 1850, impressions: 100000, reach: 68000,  clicks: 1760, atc: 205, orders: 58,  revenue: 5800 },
+              { month: "Nov", spend: 2100, impressions: 99000,  reach: 67000,  clicks: 1810, atc: 220, orders: 65,  revenue: 6570 },
+              { month: "Dec", spend: 1950, impressions: 98000,  reach: 67000,  clicks: 1690, atc: 200, orders: 59,  revenue: 6020 }
+            ]
+          },
+          {
+            id: "CAMP-06",
+            name: "Collection Ads — Accessories & Essentials",
+            funnel: "Mid-Funnel",
+            objective: "Instant Experience",
+            primaryCategory: "Accessories",
+            status: "Scaling",
+            monthly: [
+              { month: "Jan", spend: 700,  impressions: 54000,  reach: 38000,  clicks: 1080, atc: 145, orders: 38, revenue: 2170 },
+              { month: "Feb", spend: 650,  impressions: 49000,  reach: 34000,  clicks: 990,  atc: 135, orders: 35, revenue: 2000 },
+              { month: "Mar", spend: 750,  impressions: 55000,  reach: 39000,  clicks: 1140, atc: 155, orders: 41, revenue: 2340 },
+              { month: "Apr", spend: 850,  impressions: 61000,  reach: 43000,  clicks: 1280, atc: 175, orders: 47, revenue: 2680 },
+              { month: "May", spend: 950,  impressions: 66000,  reach: 46000,  clicks: 1410, atc: 195, orders: 52, revenue: 2960 },
+              { month: "Jun", spend: 1050, impressions: 72000,  reach: 50000,  clicks: 1510, atc: 210, orders: 57, revenue: 3250 },
+              { month: "Jul", spend: 950,  impressions: 67000,  reach: 47000,  clicks: 1370, atc: 190, orders: 51, revenue: 2910 },
+              { month: "Aug", spend: 750,  impressions: 51000,  reach: 36000,  clicks: 1030, atc: 140, orders: 38, revenue: 2170 },
+              { month: "Sep", spend: 750,  impressions: 49000,  reach: 34000,  clicks: 1010, atc: 140, orders: 38, revenue: 2200 },
+              { month: "Oct", spend: 750,  impressions: 46000,  reach: 32000,  clicks: 960,  atc: 135, orders: 37, revenue: 2150 },
+              { month: "Nov", spend: 1000, impressions: 54000,  reach: 38000,  clicks: 1170, atc: 170, orders: 48, revenue: 2830 },
+              { month: "Dec", spend: 950,  impressions: 55000,  reach: 39000,  clicks: 1110, atc: 160, orders: 46, revenue: 2760 }
+            ]
+          }
         ],
         products: [
           { sku: "SC-HD-001", name: "Heavyweight Boxy Hoodie — Washed Black", category: "Hoodies & Outerwear", views: 68400, atcRate: 11.4, units: 2640, revenue: 295680, stockStatus: "Healthy (420 units)" },
@@ -755,15 +940,23 @@
           "Bottoms":             { margin: 64.5, returnRate: 9.8, sellThrough: 81.0, avgPrice: 96 },
           "Accessories":         { margin: 77.8, returnRate: 2.6, sellThrough: 94.2, avgPrice: 37 }
         },
-        campaigns: [
-          { name: "Advantage+ Shopping (Broad Scaling)", funnel: "Prospecting", spend: 284000, orders: 8620, revenue: 798400 },
-          { name: "Seasonal Drop — Heavyweight Fleece", funnel: "Launch / Drop", spend: 124000, orders: 3910, revenue: 382600 },
-          { name: "Dynamic Product Ads (DPA) 14-Day", funnel: "Retargeting", spend: 78000, orders: 3340, revenue: 284900 },
-          { name: "Creator Whitelisting & Reels UGC", funnel: "Mid-Funnel", spend: 57000, orders: 1580, revenue: 125500 }
-        ],
+        campaigns: [], // Populated dynamically below from standard campaigns with scaling factor
         products: PRESET_DATASETS ? [] : [] // Cloned below
       }
     };
+    PRESET_DATASETS.hypergrowth.campaigns = PRESET_DATASETS.standard.campaigns.map(c => ({
+      ...c,
+      monthly: c.monthly.map(m => ({
+        ...m,
+        spend: Math.round(m.spend * 1.9),
+        impressions: Math.round(m.impressions * 1.75),
+        reach: Math.round(m.reach * 1.72),
+        clicks: Math.round(m.clicks * 1.78),
+        atc: Math.round(m.atc * 1.74),
+        orders: Math.round(m.orders * 1.71),
+        revenue: Math.round(m.revenue * 1.73)
+      }))
+    }));
     PRESET_DATASETS.hypergrowth.products = PRESET_DATASETS.standard.products.map(p => ({
       ...p,
       views: Math.round(p.views * 1.42),
@@ -778,6 +971,8 @@
     let state = {
       timeframe: '12m',
       category: 'ALL',
+      campaignFunnel: 'ALL',
+      showDetailedCampaigns: false,
       corrX: 'adSpend',
       corrY: 'revenue',
       skuSearch: '',
@@ -790,6 +985,15 @@
       categoryMonthly: null,
       paidVsOrganic: null
     };
+
+    // Safely force-resize all active Chart.js instances so none remain at 0x0
+    function resizeAllCharts() {
+      Object.values(charts).forEach(chartInstance => {
+        if (chartInstance && typeof chartInstance.resize === 'function') {
+          chartInstance.resize();
+        }
+      });
+    }
 
     // =========================================================================
     // 3. FORMATTING & STATISTICAL HELPERS
@@ -967,11 +1171,15 @@
 
       // Update Facebook Ads KPI Strip
       const metaRoas = totAdSpend > 0 ? totMetaRev / totAdSpend : 0;
-      const estMetaOrders = Math.round(totOrders * (totRev > 0 ? totMetaRev / totRev : 0.6));
+      const aggregatedCampaigns = getFilteredCampaigns(data);
+      const campaignOrders = aggregatedCampaigns.reduce((s, c) => s + c.orders, 0);
+      const estMetaOrders = campaignOrders > 0 ? campaignOrders : Math.round(totOrders * (totRev > 0 ? totMetaRev / totRev : 0.6));
       const metaCpa = estMetaOrders > 0 ? totAdSpend / estMetaOrders : 0;
       const paidTrafficShare = totVisits > 0 ? (totMetaVisits / totVisits) * 100 : 0;
-      const avgCtr = data.reduce((s, d) => s + (d.ctr || 1.84), 0) / data.length;
-      const avgCpm = data.reduce((s, d) => s + (d.cpm || 16.4), 0) / data.length;
+      const totCampaignImpressions = aggregatedCampaigns.reduce((s, c) => s + c.impressions, 0);
+      const totCampaignClicks = aggregatedCampaigns.reduce((s, c) => s + c.clicks, 0);
+      const avgCtr = totCampaignImpressions > 0 ? (totCampaignClicks / totCampaignImpressions) * 100 : (data.reduce((s, d) => s + (d.ctr || 1.84), 0) / data.length);
+      const avgCpm = totCampaignImpressions > 0 ? (totAdSpend / totCampaignImpressions) * 1000 : (data.reduce((s, d) => s + (d.cpm || 16.4), 0) / data.length);
 
       document.getElementById('metaSpend').textContent = fmtCurrency(totAdSpend);
       document.getElementById('metaSpendShare').textContent = `${totRev > 0 ? ((totAdSpend / totRev) * 100).toFixed(1) : 0}% of Gross Rev`;
@@ -985,19 +1193,26 @@
       document.getElementById('metaCtr').textContent = avgCtr.toFixed(2) + '%';
       document.getElementById('metaCpm').textContent = `CPM: $${avgCpm.toFixed(2)}`;
 
-      // Render Charts & Tables
-      renderRevVisitsChart(data);
-      renderCorrelationChart(data);
-      renderCategoryMonthlyChart(data);
-      renderPaidVsOrganicChart(data);
+      // Render Tables first so layout dimensions settle cleanly
       renderCampaignsTable(data);
       renderCategoryTable(data);
       renderSkuTable();
+
+      // Render Charts safely if Chart.js is ready
+      if (typeof window.Chart !== 'undefined') {
+        renderRevVisitsChart(data);
+        renderCorrelationChart(data);
+        renderCategoryMonthlyChart(data);
+        renderPaidVsOrganicChart(data);
+        requestAnimationFrame(() => resizeAllCharts());
+      }
     }
 
     // Chart A: Revenue, Visits & Conversion Rate
     function renderRevVisitsChart(data) {
-      const ctx = document.getElementById('revVisitsChart').getContext('2d');
+      const canvas = document.getElementById('revVisitsChart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
       if (charts.revVisits) charts.revVisits.destroy();
 
       charts.revVisits = new Chart(ctx, {
@@ -1138,7 +1353,9 @@
       document.getElementById('correlationInsight').innerHTML =
         `<strong class="text-slate-900">${strengthLabel} (r = ${rRounded}):</strong> Across the active months, ${directionText}`;
 
-      const ctx = document.getElementById('correlationChart').getContext('2d');
+      const canvas = document.getElementById('correlationChart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
       if (charts.correlation) charts.correlation.destroy();
 
       charts.correlation = new Chart(ctx, {
@@ -1203,32 +1420,43 @@
       });
     }
 
-    // Chart C: Monthly Revenue by Category
+    // Chart C: Monthly Revenue by Apparel Category
     function renderCategoryMonthlyChart(data) {
-      const ctx = document.getElementById('categoryMonthlyChart').getContext('2d');
+      const canvas = document.getElementById('categoryMonthlyChart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
       if (charts.categoryMonthly) charts.categoryMonthly.destroy();
-
-      const cats = [
-        { key: 'Hoodies & Outerwear', color: '#4F46E5' },
-        { key: 'Tops & Tees', color: '#10B981' },
-        { key: 'Bottoms', color: '#F59E0B' },
-        { key: 'Accessories', color: '#94A3B8' }
-      ];
-
-      const activeCats = state.category === 'ALL'
-        ? cats
-        : cats.filter(c => c.key === state.category);
 
       charts.categoryMonthly = new Chart(ctx, {
         type: 'bar',
         data: {
           labels: data.map(d => d.month),
-          datasets: activeCats.map(c => ({
-            label: c.key,
-            data: data.map(d => d.categories[c.key] || 0),
-            backgroundColor: c.color,
-            borderRadius: 4
-          }))
+          datasets: [
+            {
+              label: 'Hoodies & Outerwear',
+              data: data.map(d => d.categories['Hoodies & Outerwear'] || 0),
+              backgroundColor: '#4F46E5',
+              borderRadius: 4
+            },
+            {
+              label: 'Tops & Tees',
+              data: data.map(d => d.categories['Tops & Tees'] || 0),
+              backgroundColor: '#10B981',
+              borderRadius: 4
+            },
+            {
+              label: 'Bottoms',
+              data: data.map(d => d.categories['Bottoms'] || 0),
+              backgroundColor: '#F59E0B',
+              borderRadius: 4
+            },
+            {
+              label: 'Accessories',
+              data: data.map(d => d.categories['Accessories'] || 0),
+              backgroundColor: '#94A3B8',
+              borderRadius: 4
+            }
+          ]
         },
         options: {
           responsive: true,
@@ -1246,20 +1474,30 @@
             }
           },
           scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#64748B' } },
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '600' }, color: '#64748B' }
+            },
             y: {
               stacked: true,
               grid: { color: '#F1F5F9' },
-              ticks: { font: { size: 11 }, color: '#64748B', callback: (v) => fmtCompactCurrency(v) }
+              ticks: {
+                font: { size: 11 },
+                color: '#64748B',
+                callback: (val) => fmtCompactCurrency(val)
+              }
             }
           }
         }
       });
     }
 
-    // Chart D: Paid Social vs Organic/Direct Revenue
+    // Chart D: Paid Social vs. Organic/Direct Revenue
     function renderPaidVsOrganicChart(data) {
-      const ctx = document.getElementById('paidVsOrganicChart').getContext('2d');
+      const canvas = document.getElementById('paidVsOrganicChart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+      const ctx = canvas.getContext('2d');
       if (charts.paidVsOrganic) charts.paidVsOrganic.destroy();
 
       charts.paidVsOrganic = new Chart(ctx, {
@@ -1268,13 +1506,13 @@
           labels: data.map(d => d.month),
           datasets: [
             {
-              label: 'Meta Ads Attributed Revenue',
+              label: 'Meta Ads Revenue ($)',
               data: data.map(d => d.metaRevenue),
               backgroundColor: '#4F46E5',
               borderRadius: 4
             },
             {
-              label: 'Organic, Email & Direct Revenue',
+              label: 'Organic / Direct Revenue ($)',
               data: data.map(d => d.organicRevenue),
               backgroundColor: '#34D399',
               borderRadius: 4
@@ -1297,34 +1535,122 @@
             }
           },
           scales: {
-            x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11, weight: '600' }, color: '#64748B' } },
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '600' }, color: '#64748B' }
+            },
             y: {
               stacked: true,
               grid: { color: '#F1F5F9' },
-              ticks: { font: { size: 11 }, color: '#64748B', callback: (v) => fmtCompactCurrency(v) }
+              ticks: {
+                font: { size: 11 },
+                color: '#64748B',
+                callback: (val) => fmtCompactCurrency(val)
+              }
             }
           }
         }
       });
     }
 
-    // Table 1: Meta Ads Campaigns
+    // Helper: Aggregate Meta Ads Campaigns across active Date Range & Category Filter
+    function getFilteredCampaigns(activeMonthlyData) {
+      const activeMonths = new Set(activeMonthlyData.map(d => d.month));
+      const allMonthly = currentDataset.monthly;
+
+      return (currentDataset.campaigns || [])
+        .filter(c => state.campaignFunnel === 'ALL' || c.funnel === state.campaignFunnel)
+        .filter(c => state.category === 'ALL' || c.primaryCategory === 'ALL' || c.primaryCategory === state.category)
+        .map(c => {
+          // Support both rich 12-month campaign records and legacy flat campaign objects
+          let rows = Array.isArray(c.monthly)
+            ? c.monthly.filter(m => activeMonths.has(m.month))
+            : [];
+
+          if (!rows.length && Array.isArray(c.monthly)) {
+            rows = c.monthly.slice(0, activeMonthlyData.length);
+          }
+
+          let spend = 0, impressions = 0, reach = 0, clicks = 0, atc = 0, orders = 0, revenue = 0;
+
+          if (rows.length > 0) {
+            rows.forEach(m => {
+              // If campaign covers ALL categories and user filtered to a specific category, scale proportionally
+              let catScale = 1;
+              if (state.category !== 'ALL' && c.primaryCategory === 'ALL') {
+                const refMonth = allMonthly.find(rm => rm.month === m.month);
+                if (refMonth && refMonth.categories) {
+                  const totCat = Object.values(refMonth.categories).reduce((a, b) => a + b, 0) || 1;
+                  catScale = (refMonth.categories[state.category] || 0) / totCat;
+                }
+              }
+              spend += (m.spend || 0) * catScale;
+              impressions += Math.round((m.impressions || 0) * catScale);
+              reach += Math.round((m.reach || 0) * catScale);
+              clicks += Math.round((m.clicks || 0) * catScale);
+              atc += Math.round((m.atc || 0) * catScale);
+              orders += Math.round((m.orders || 0) * catScale);
+              revenue += (m.revenue || 0) * catScale;
+            });
+          } else {
+            const fullYearSpend = allMonthly.reduce((s, m) => s + m.adSpend, 0) || 1;
+            const activeSpend = activeMonthlyData.reduce((s, m) => s + m.adSpend, 0);
+            const scaleFactor = activeSpend / fullYearSpend;
+            spend = (c.spend || 0) * scaleFactor;
+            orders = Math.max(1, Math.round((c.orders || 0) * scaleFactor));
+            revenue = (c.revenue || 0) * scaleFactor;
+            impressions = Math.round((spend / 16.5) * 1000);
+            reach = Math.round(impressions * 0.64);
+            clicks = Math.round(impressions * 0.0185);
+            atc = Math.round(orders * 3.4);
+          }
+
+          const ctr = impressions > 0 ? (clicks / impressions) * 100 : 0;
+          const cpc = clicks > 0 ? spend / clicks : 0;
+          const cpa = orders > 0 ? spend / orders : 0;
+          const roas = spend > 0 ? revenue / spend : 0;
+
+          return {
+            id: c.id || c.name,
+            name: c.name,
+            funnel: c.funnel || 'Prospecting',
+            objective: c.objective || 'Conversions',
+            primaryCategory: c.primaryCategory || 'ALL',
+            status: c.status || 'Active',
+            spend,
+            impressions,
+            reach,
+            clicks,
+            ctr,
+            cpc,
+            atc,
+            orders,
+            cpa,
+            revenue,
+            roas
+          };
+        });
+    }
+
+    // Table 1: Meta Ads Campaigns (Compact Summary + Full Detailed Matrix)
     function renderCampaignsTable(data) {
       const tbody = document.getElementById('campaignsTableBody');
-      // Scale campaign numbers proportionally to active timeframe
-      const fullYearSpend = currentDataset.monthly.reduce((s, m) => s + m.adSpend, 0) || 1;
-      const activeSpend = data.reduce((s, m) => s + m.adSpend, 0);
-      const scaleFactor = activeSpend / fullYearSpend;
+      const detailedTbody = document.getElementById('detailedCampaignsTableBody');
+      const filteredCampaigns = getFilteredCampaigns(data);
 
-      tbody.innerHTML = currentDataset.campaigns.map(c => {
-        const spend = c.spend * scaleFactor;
-        const orders = Math.max(1, Math.round(c.orders * scaleFactor));
-        const rev = c.revenue * scaleFactor;
-        const cpa = spend / orders;
-        const roas = spend > 0 ? rev / spend : 0;
-        const roasBadge = roas >= 3.5
+      if (!filteredCampaigns.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-500">No Meta campaigns match the selected category and funnel stage filter.</td></tr>`;
+        if (detailedTbody) {
+          detailedTbody.innerHTML = `<tr><td colspan="15" class="py-6 text-center text-xs text-slate-500">No Meta campaigns match the selected filters.</td></tr>`;
+        }
+        return;
+      }
+
+      tbody.innerHTML = filteredCampaigns.map(c => {
+        const roasBadge = c.roas >= 3.5
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-          : roas >= 2.8
+          : c.roas >= 2.8
           ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
           : 'bg-amber-50 text-amber-700 border-amber-200';
 
@@ -1332,17 +1658,55 @@
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3 pr-3">
               <div class="font-semibold text-slate-900 text-xs sm:text-sm">${c.name}</div>
-              <div class="text-[11px] text-slate-500">${c.funnel}</div>
+              <div class="text-[11px] text-slate-500">${c.funnel} • ${c.objective}</div>
             </td>
-            <td class="py-3 px-2 text-right font-medium text-slate-700">${fmtCurrency(spend)}</td>
-            <td class="py-3 px-2 text-right font-medium text-slate-700">${fmtNumber(orders)}</td>
-            <td class="py-3 px-2 text-right font-medium text-slate-700">$${cpa.toFixed(2)}</td>
+            <td class="py-3 px-2 text-right font-medium text-slate-700">${fmtCurrency(c.spend)}</td>
+            <td class="py-3 px-2 text-right font-medium text-slate-700">${fmtNumber(c.orders)}</td>
+            <td class="py-3 px-2 text-right font-medium text-slate-700">$${c.cpa.toFixed(2)}</td>
             <td class="py-3 pl-2 text-right">
-              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${roasBadge}">${roas.toFixed(2)}x</span>
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${roasBadge}">${c.roas.toFixed(2)}x</span>
             </td>
           </tr>
         `;
       }).join('');
+
+      if (detailedTbody) {
+        document.getElementById('detailedCampaignRangeBadge').textContent = `Showing ${filteredCampaigns.length} Campaign${filteredCampaigns.length === 1 ? '' : 's'}`;
+        detailedTbody.innerHTML = filteredCampaigns.map(c => {
+          const roasBadge = c.roas >= 3.5
+            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+            : c.roas >= 2.8
+            ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            : 'bg-amber-50 text-amber-700 border-amber-200';
+          const statusBadge = c.status === 'Scaling'
+            ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 pr-3 font-semibold text-slate-900">${c.name}</td>
+              <td class="py-3 px-2 text-slate-600">${c.objective} <span class="text-slate-400">(${c.funnel})</span></td>
+              <td class="py-3 px-2 text-slate-600">${c.primaryCategory === 'ALL' ? 'All Categories' : c.primaryCategory}</td>
+              <td class="py-3 px-2 text-right font-medium text-slate-800">${fmtCurrency(c.spend)}</td>
+              <td class="py-3 px-2 text-right text-slate-600">${fmtNumber(c.impressions)}</td>
+              <td class="py-3 px-2 text-right text-slate-600">${fmtNumber(c.reach)}</td>
+              <td class="py-3 px-2 text-right text-slate-700">${fmtNumber(c.clicks)}</td>
+              <td class="py-3 px-2 text-right text-slate-700">${c.ctr.toFixed(2)}%</td>
+              <td class="py-3 px-2 text-right text-slate-700">$${c.cpc.toFixed(2)}</td>
+              <td class="py-3 px-2 text-right text-slate-700">${fmtNumber(c.atc)}</td>
+              <td class="py-3 px-2 text-right font-semibold text-slate-900">${fmtNumber(c.orders)}</td>
+              <td class="py-3 px-2 text-right text-slate-700">$${c.cpa.toFixed(2)}</td>
+              <td class="py-3 px-2 text-right font-bold text-indigo-600">${fmtCurrency(c.revenue)}</td>
+              <td class="py-3 px-2 text-right">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold border ${roasBadge}">${c.roas.toFixed(2)}x</span>
+              </td>
+              <td class="py-3 pl-2 text-right">
+                <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold border ${statusBadge}">${c.status}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
     }
 
     // Table 2: Product Categories Summary
@@ -1516,7 +1880,24 @@
           categories: m.categories
         })),
         categoryUnitEconomics: currentDataset.categoryMeta,
-        metaCampaigns: currentDataset.campaigns,
+        metaCampaigns: getFilteredCampaigns(activeMonthly).map(c => ({
+          name: c.name,
+          funnel: c.funnel,
+          objective: c.objective,
+          primaryCategory: c.primaryCategory,
+          spend: Math.round(c.spend),
+          impressions: c.impressions,
+          reach: c.reach,
+          clicks: c.clicks,
+          ctrPct: Number(c.ctr.toFixed(2)),
+          cpc: Number(c.cpc.toFixed(2)),
+          addToCarts: c.atc,
+          purchases: c.orders,
+          cpa: Number(c.cpa.toFixed(2)),
+          metaRevenue: Math.round(c.revenue),
+          roas: Number(c.roas.toFixed(2)),
+          status: c.status
+        })),
         products: currentDataset.products
       };
 
@@ -1614,6 +1995,27 @@ Keep your answer concise, structured with short headings and bullet points, and 
       renderSkuTable();
     });
 
+    document.getElementById('campaignFunnelFilter').addEventListener('change', (e) => {
+      state.campaignFunnel = e.target.value;
+      renderCampaignsTable(getFilteredMonthlyData());
+    });
+
+    document.getElementById('toggleFullCampaignTableBtn').addEventListener('click', () => {
+      state.showDetailedCampaigns = !state.showDetailedCampaigns;
+      const card = document.getElementById('detailedCampaignsCard');
+      const label = document.getElementById('toggleFullCampaignTableText');
+      const chevron = document.getElementById('toggleFullCampaignChevron');
+      if (state.showDetailedCampaigns) {
+        card.classList.remove('hidden');
+        label.textContent = 'Hide Full Delivery & Funnel Metrics';
+        chevron.classList.add('rotate-180');
+      } else {
+        card.classList.add('hidden');
+        label.textContent = 'Show Full Delivery & Funnel Metrics';
+        chevron.classList.remove('rotate-180');
+      }
+    });
+
     // Gemini Analyst Form & Chips
     document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
       document.getElementById('apiKeyDrawer').classList.toggle('hidden');
@@ -1656,13 +2058,19 @@ Keep your answer concise, structured with short headings and bullet points, and 
 
     document.getElementById('loadCsvTemplateBtn').addEventListener('click', () => {
       document.getElementById('customDataTextarea').value =
-`month,visits,orders,revenue,discounts,returns,adSpend,metaRevenue,metaVisits
+`# Monthly Store & Meta Ads Summary CSV
+month,visits,orders,revenue,discounts,returns,adSpend,metaRevenue,metaVisits
 Jan,41000,1050,92400,7200,6100,18000,56400,24000
 Feb,39500,1010,88880,6800,5900,17200,53900,23100
 Mar,47200,1280,112640,8100,7300,21000,68500,28200
 Apr,51800,1410,122670,8900,7800,23200,75100,31000
 May,55400,1520,130720,9500,8200,24800,80900,33400
-Jun,59100,1640,139400,10800,8900,26500,86400,35900`;
+Jun,59100,1640,139400,10800,8900,26500,86400,35900
+
+# Optional Meta Ads Campaign Rows (CSV format: campaign,funnel,objective,primaryCategory,spend,impressions,reach,clicks,atc,orders,revenue)
+# Advantage+ Shopping - Evergreen Core,Prospecting,Sales (Advantage+),ALL,60300,3264000,2023000,61270,6825,1790,155730
+# Seasonal Drop - Heavyweight Fleece,Launch / Drop,Conversions (CBO),Hoodies & Outerwear,17200,1121000,729000,20850,2355,592,61600
+# Retargeting DPA - Cart & ViewContent,Retargeting,Catalog Sales (DPA),ALL,17700,949000,379000,22560,3610,1008,85700`;
     });
 
     document.getElementById('applyCustomDataBtn').addEventListener('click', () => {
@@ -1674,10 +2082,15 @@ Jun,59100,1640,139400,10800,8900,26500,86400,35900`;
 
       try {
         let parsedRows = [];
-        if (raw.startsWith('[')) {
+        let parsedCampaigns = null;
+        if (raw.startsWith('{')) {
+          const obj = JSON.parse(raw);
+          parsedRows = obj.monthly || [];
+          if (Array.isArray(obj.campaigns)) parsedCampaigns = obj.campaigns;
+        } else if (raw.startsWith('[')) {
           parsedRows = JSON.parse(raw);
         } else {
-          const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+          const lines = raw.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
           const headers = lines[0].split(',').map(h => h.trim());
           for (let i = 1; i < lines.length; i++) {
             const cols = lines[i].split(',').map(c => c.trim());
@@ -1694,6 +2107,9 @@ Jun,59100,1640,139400,10800,8900,26500,86400,35900`;
         }
 
         currentDataset.name = 'Custom Imported Export';
+        if (parsedCampaigns) {
+          currentDataset.campaigns = parsedCampaigns;
+        }
         currentDataset.monthly = parsedRows.map(r => ({
           month: r.month,
           visits: Number(r.visits) || 0,
@@ -1724,9 +2140,43 @@ Jun,59100,1640,139400,10800,8900,26500,86400,35900`;
       }
     });
 
-    // Initialize Dashboard on Window Load
-    window.addEventListener('DOMContentLoaded', () => {
+    // Robust Boot Sequence: Handles cached/complete DOM + Chart.js CDN load & resize
+    function bootstrapDashboard(retryCount = 0) {
+      if (typeof window.Chart === 'undefined') {
+        if (retryCount < 25) {
+          setTimeout(() => bootstrapDashboard(retryCount + 1), 150);
+          return;
+        }
+        // Fallback: dynamically inject secondary Chart.js CDN if primary was blocked/slow
+        const fallbackScript = document.createElement('script');
+        fallbackScript.src = 'https://unpkg.com/chart.js@4.4.1/dist/chart.umd.js';
+        fallbackScript.onload = () => {
+          updateDashboard();
+          setTimeout(resizeAllCharts, 100);
+        };
+        document.head.appendChild(fallbackScript);
+        updateDashboard();
+        return;
+      }
+
       updateDashboard();
+      // Trigger follow-up resize passes after layout & fonts finish painting
+      setTimeout(resizeAllCharts, 80);
+      setTimeout(resizeAllCharts, 350);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => bootstrapDashboard(0));
+    } else {
+      bootstrapDashboard(0);
+    }
+
+    window.addEventListener('load', () => {
+      bootstrapDashboard(0);
+    });
+
+    window.addEventListener('resize', () => {
+      resizeAllCharts();
     });
   </script>
 </body>
