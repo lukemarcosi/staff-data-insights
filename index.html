@@ -608,12 +608,17 @@
         </div>
 
         <!-- Collapsible API Key Input (Hidden by default since Canvas injects API key automatically) -->
-        <div id="apiKeyDrawer" class="hidden bg-slate-800 text-slate-200 px-5 sm:px-7 py-3 border-b border-slate-700 text-xs">
+        <div id="apiKeyDrawer" class="hidden bg-slate-800 text-slate-200 px-5 sm:px-7 py-3.5 border-b border-slate-700 text-xs">
           <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-            <label for="customApiKeyInput" class="font-semibold text-slate-300 shrink-0">Optional Gemini API Key:</label>
-            <input id="customApiKeyInput" type="password" placeholder="Leave blank if running inside Gemini Canvas (auto-injected)..." class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
-            <span class="text-slate-400">Uses <code class="text-indigo-300">gemini-2.5-flash</code></span>
+            <label for="customApiKeyInput" class="font-semibold text-slate-300 shrink-0">Gemini API Key:</label>
+            <input id="customApiKeyInput" type="password" placeholder="Paste your AIza... Gemini API key (or leave blank in Canvas)..." class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+            <button id="saveApiKeyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shrink-0">
+              Save Key
+            </button>
+            <span class="text-slate-400 shrink-0">Model: <code class="text-indigo-300">gemini-3.5-flash</code></span>
           </div>
+          <p id="apiKeyStatusMsg" class="mt-2 text-[11px] text-slate-400 hidden"></p>
+        </div>
         </div>
 
         <!-- Main AI Chat & Prompt Workspace -->
@@ -1641,7 +1646,8 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
 
       const months = getFilteredMonths();
       const campaigns = getFilteredCampaigns(months);
-      const apiKey = (document.getElementById('customApiKeyInput').value || "").trim();
+      const rawKey = (document.getElementById('customApiKeyInput').value || localStorage.getItem('staffco_gemini_api_key') || "").trim();
+      const cleanKey = rawKey.replace(/^['"]+|['"]+$/g, '');
 
       const contextPayload = {
         brand: "Staff Co.",
@@ -1666,29 +1672,59 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
         products: (state.dataset.products || []).slice(0, 8)
       };
 
-      try {
-        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const requestBody = JSON.stringify({
+        contents: [{
+          parts: [{
+            text: `You are an expert e-commerce & Meta Ads growth analyst for the clothing brand "Staff Co.". Analyze the following live JSON store metrics and answer the founder's question concisely with bullet points and exact numbers.\n\nSTORE DATA:\n${JSON.stringify(contextPayload)}\n\nQUESTION: ${promptText}`
+          }]
+        }]
+      });
+
+      const callGeminiModel = async (modelName) => {
+        const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
+        const endpoint = cleanKey ? `${baseUrl}?key=${encodeURIComponent(cleanKey)}` : baseUrl;
         const response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [{
-                text: `You are an expert e-commerce & Meta Ads growth analyst for the clothing brand "Staff Co.". Analyze the following live JSON store metrics and answer the founder's question concisely with bullet points and exact numbers.\n\nSTORE DATA:\n${JSON.stringify(contextPayload)}\n\nQUESTION: ${promptText}`
-              }]
-            }]
-          })
+          body: requestBody
         });
-
-        if (!response.ok) throw new Error(`API status ${response.status}`);
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const errMsg = data?.error?.message || `HTTP ${response.status}`;
+          const err = new Error(errMsg);
+          err.status = response.status;
+          throw err;
+        }
         const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!aiText) throw new Error("Empty response");
+        if (!aiText) throw new Error("Empty response returned by Gemini.");
+        return aiText;
+      };
 
+      try {
+        let aiText;
+        try {
+          aiText = await callGeminiModel('gemini-3.5-flash');
+        } catch (primaryErr) {
+          if (primaryErr.status === 404) {
+            aiText = await callGeminiModel('gemini-3-flash-preview');
+          } else {
+            throw primaryErr;
+          }
+        }
         respEl.innerHTML = formatSimpleMarkdown(aiText);
       } catch (err) {
-        const fallbackMd = generateLocalGroundedAnalysis(promptText, months, campaigns);
-        respEl.innerHTML = formatSimpleMarkdown(fallbackMd);
+        if (cleanKey) {
+          respEl.innerHTML = `
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1.5">
+              <div class="font-bold">Gemini API Request Failed</div>
+              <div>${err.message}</div>
+              <div class="text-rose-600">Double-check that your API key is active in Google AI Studio without restrictive HTTP referrer blocks.</div>
+            </div>
+          `;
+        } else {
+          const fallbackMd = generateLocalGroundedAnalysis(promptText, months, campaigns);
+          respEl.innerHTML = formatSimpleMarkdown(fallbackMd);
+        }
       } finally {
         loadEl.classList.add('hidden');
         respEl.classList.remove('hidden');
@@ -1878,8 +1914,36 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
       });
 
       // Ask Gemini AI Analyst Listeners
+      const savedKey = localStorage.getItem('staffco_gemini_api_key');
+      const apiKeyInput = document.getElementById('customApiKeyInput');
+      const apiKeyStatus = document.getElementById('apiKeyStatusMsg');
+      if (savedKey && apiKeyInput) {
+        apiKeyInput.value = savedKey;
+        if (apiKeyStatus) {
+          apiKeyStatus.textContent = "Saved Gemini API key loaded from browser storage.";
+          apiKeyStatus.classList.remove('hidden');
+        }
+      }
+
       document.getElementById('toggleApiKeyBtn').addEventListener('click', () => {
         document.getElementById('apiKeyDrawer').classList.toggle('hidden');
+      });
+
+      document.getElementById('saveApiKeyBtn').addEventListener('click', () => {
+        const val = (apiKeyInput.value || "").trim().replace(/^['"]+|['"]+$/g, '');
+        if (val) {
+          localStorage.setItem('staffco_gemini_api_key', val);
+          apiKeyStatus.textContent = "API key saved! Ready to query Gemini 3.5 Flash.";
+          apiKeyStatus.className = "mt-2 text-[11px] text-emerald-400";
+          apiKeyStatus.classList.remove('hidden');
+          showToast("Gemini API key saved.");
+        } else {
+          localStorage.removeItem('staffco_gemini_api_key');
+          apiKeyStatus.textContent = "Custom API key cleared.";
+          apiKeyStatus.className = "mt-2 text-[11px] text-slate-400";
+          apiKeyStatus.classList.remove('hidden');
+          showToast("Custom API key removed.");
+        }
       });
 
       document.querySelectorAll('.prompt-chip').forEach(chip => {
