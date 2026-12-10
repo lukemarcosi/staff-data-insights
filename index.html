@@ -10,11 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js (Primary CDN + Reliable Fallback) -->
+  <!-- Chart.js (Primary CDN + Reliable Fallbacks) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>
     if (typeof window.Chart === 'undefined') {
       document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"><\/script>');
+    }
+  </script>
+  <script>
+    if (typeof window.Chart === 'undefined') {
+      document.write('<script src="https://unpkg.com/chart.js@4.4.1/dist/chart.umd.min.js"><\/script>');
     }
   </script>
   <script>
@@ -185,7 +190,7 @@
           <div class="flex items-start justify-between gap-2">
             <div>
               <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Gross Revenue</p>
-              <h2 id="kpiRevenue" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">$1,482,900</h2>
+              <h2 id="kpiRevenue" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">₱1,482,900</h2>
             </div>
             <span id="kpiRevenueMom" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
               +18.4% MoM
@@ -193,7 +198,24 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <span class="text-slate-500">Net Sales (after returns/disc.):</span>
-            <span id="kpiNetSales" class="font-bold text-slate-800">$1,318,450</span>
+            <span id="kpiNetSales" class="font-bold text-slate-800">₱1,318,450</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Total Orders & AOV -->
+        <div class="card-surface p-5 flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Orders</p>
+              <h2 id="kpiOrders" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">16,840</h2>
+            </div>
+            <span id="kpiOrdersMom" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
+              +14.2% MoM
+            </span>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">Average Order Value (AOV):</span>
+            <span id="kpiAov" class="font-bold text-slate-800">₱88.06</span>
           </div>
         </div>
 
@@ -244,7 +266,7 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <span class="text-slate-500">Contribution Margin (Post-Ad):</span>
-            <span id="kpiContribution" class="font-bold text-emerald-700">$614,200 (41.4%)</span>
+            <span id="kpiContribution" class="font-bold text-emerald-700">₱614,200 (41.4%)</span>
           </div>
         </div>
       </div>
@@ -266,7 +288,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
               <h3 class="text-base font-bold text-slate-900">Revenue, Store Visits & Conversion Rate</h3>
-              <p class="text-xs text-slate-500">Monthly Gross Revenue ($) vs. Sessions & Conversion Rate (%)</p>
+              <p class="text-xs text-slate-500">Monthly Gross Revenue (₱) vs. Sessions & Conversion Rate (%)</p>
             </div>
             <div class="flex items-center gap-3 text-xs font-medium text-slate-600">
               <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-900"></span>Revenue</span>
@@ -297,19 +319,19 @@
               <div>
                 <label for="corrMetricX" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Primary Metric (Bar)</label>
                 <select id="corrMetricX" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:border-indigo-500">
-                  <option value="adSpend" selected>Facebook Ad Spend ($)</option>
+                  <option value="adSpend" selected>Facebook Ad Spend (₱)</option>
                   <option value="visits">Store Visits (Sessions)</option>
                   <option value="orders">Total Orders</option>
-                  <option value="aov">Average Order Value ($)</option>
-                  <option value="discounts">Promo Discounts ($)</option>
+                  <option value="aov">Average Order Value (₱)</option>
+                  <option value="discounts">Promo Discounts (₱)</option>
                   <option value="returnRate">Return Rate (%)</option>
                 </select>
               </div>
               <div>
                 <label for="corrMetricY" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Outcome Metric (Line)</label>
                 <select id="corrMetricY" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-2 text-slate-800 focus:outline-none focus:border-indigo-500">
-                  <option value="revenue" selected>Total Gross Revenue ($)</option>
-                  <option value="organicRevenue">Organic / Direct Rev ($)</option>
+                  <option value="revenue" selected>Total Gross Revenue (₱)</option>
+                  <option value="organicRevenue">Organic / Direct Rev (₱)</option>
                   <option value="cvr">Conversion Rate (%)</option>
                   <option value="grossMarginPct">Gross Margin (%)</option>
                   <option value="orders">Total Orders</option>
@@ -368,12 +390,12 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
         <div class="card-surface p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Meta Ad Spend</p>
-          <p id="metaSpend" class="text-xl font-extrabold text-slate-900 mt-1">$286,200</p>
+          <p id="metaSpend" class="text-xl font-extrabold text-slate-900 mt-1">₱286,200</p>
           <p id="metaSpendShare" class="text-[11px] text-slate-500 mt-1">19.3% of Gross Rev</p>
         </div>
         <div class="card-surface p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Meta Attributed Rev</p>
-          <p id="metaRev" class="text-xl font-extrabold text-indigo-600 mt-1">$921,560</p>
+          <p id="metaRev" class="text-xl font-extrabold text-indigo-600 mt-1">₱921,560</p>
           <p id="metaRevShare" class="text-[11px] font-semibold text-indigo-700 mt-1">62.1% of Total Sales</p>
         </div>
         <div class="card-surface p-4">
@@ -383,7 +405,7 @@
         </div>
         <div class="card-surface p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Blended CPA</p>
-          <p id="metaCpa" class="text-xl font-extrabold text-slate-900 mt-1">$28.14</p>
+          <p id="metaCpa" class="text-xl font-extrabold text-slate-900 mt-1">₱28.14</p>
           <p id="metaPurchases" class="text-[11px] text-slate-500 mt-1">10,170 Ad Orders</p>
         </div>
         <div class="card-surface p-4">
@@ -394,7 +416,7 @@
         <div class="card-surface p-4">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Avg CTR / CPM</p>
           <p id="metaCtr" class="text-xl font-extrabold text-slate-900 mt-1">1.84%</p>
-          <p id="metaCpm" class="text-[11px] text-slate-500 mt-1">CPM: $16.40</p>
+          <p id="metaCpm" class="text-[11px] text-slate-500 mt-1">CPM: ₱16.40</p>
         </div>
       </div>
 
@@ -463,6 +485,36 @@
         </div>
       </div>
 
+      <!-- Monthly Facebook Engagement (CTR, Clicks, Reach) vs. Shopify Sales & Revenue (Dedicated Multi-Y-Axis Chart) -->
+      <div class="card-surface p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Monthly Facebook Engagement vs. Shopify Sales & Revenue</h3>
+            <p class="text-xs text-slate-500">Toggle metrics below — each active metric plots on its own dedicated color-coded Y-axis</p>
+          </div>
+          <div id="fbEngagementToggles" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-metric="revenue" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 text-white border-slate-900">
+              Shopify Revenue (₱)
+            </button>
+            <button type="button" data-metric="orders" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-600 text-white border-emerald-600">
+              Shopify Sales (Orders)
+            </button>
+            <button type="button" data-metric="fbClicks" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600">
+              FB Link Clicks
+            </button>
+            <button type="button" data-metric="fbCtr" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-amber-500 text-white border-amber-500">
+              FB CTR (%)
+            </button>
+            <button type="button" data-metric="fbReach" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-rose-600 text-white border-rose-600">
+              FB Reach
+            </button>
+          </div>
+        </div>
+        <div class="relative w-full h-[310px] sm:h-[340px]" style="position: relative; height: 325px; width: 100%; min-height: 290px;">
+          <canvas id="fbEngagementShopifyChart" style="display: block; width: 100%; height: 100%;"></canvas>
+        </div>
+      </div>
+
       <!-- Expandable Detailed Meta Ads Campaign Performance Matrix -->
       <div id="detailedCampaignsCard" class="hidden card-surface p-5 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -499,6 +551,36 @@
               <!-- Populated dynamically -->
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Interactive Monthly FB Engagement (CTR, Clicks, Reach) vs. Shopify Sales & Revenue (Individual Y-Axes) -->
+      <div class="card-surface p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Monthly Facebook Engagement vs. Shopify Sales & Revenue</h3>
+            <p class="text-xs text-slate-500">Toggle metrics below — each active metric displays on its own dedicated color-coded Y-axis.</p>
+          </div>
+          <div id="fbShopifyMetricToggles" class="flex flex-wrap items-center gap-2">
+            <button type="button" data-metric="revenue" class="fb-metric-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 text-white border-slate-900">
+              <span class="w-2 h-2 rounded-full bg-slate-300"></span>Shopify Revenue (₱)
+            </button>
+            <button type="button" data-metric="orders" class="fb-metric-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-600 text-white border-emerald-600">
+              <span class="w-2 h-2 rounded-full bg-emerald-200"></span>Shopify Sales (Orders)
+            </button>
+            <button type="button" data-metric="fbClicks" class="fb-metric-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600">
+              <span class="w-2 h-2 rounded-full bg-indigo-200"></span>FB Link Clicks
+            </button>
+            <button type="button" data-metric="fbCtr" class="fb-metric-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-amber-500 text-white border-amber-500">
+              <span class="w-2 h-2 rounded-full bg-amber-100"></span>FB CTR (%)
+            </button>
+            <button type="button" data-metric="fbReach" class="fb-metric-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-rose-600 text-white border-rose-600">
+              <span class="w-2 h-2 rounded-full bg-rose-200"></span>FB Reach
+            </button>
+          </div>
+        </div>
+        <div class="relative w-full h-[320px] sm:h-[350px]" style="position: relative; height: 340px; width: 100%; min-height: 300px;">
+          <canvas id="fbShopifyMultiAxisChart" style="display: block; width: 100%; height: 100%;"></canvas>
         </div>
       </div>
     </section>
@@ -619,7 +701,6 @@
           </div>
           <p id="apiKeyStatusMsg" class="mt-2 text-[11px] text-slate-400 hidden"></p>
         </div>
-        </div>
 
         <!-- Main AI Chat & Prompt Workspace -->
         <div class="p-5 sm:p-7 bg-white space-y-5">
@@ -708,11 +789,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button type="button" data-preset="standard" class="preset-btn text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition">
               <div class="text-xs font-bold text-slate-900">Staff Co. 2026 Benchmark (Default)</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">$1.48M Rev • Balanced Meta scaling & Q4 hoodie surge</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">₱1.48M Rev • Balanced Meta scaling & Q4 hoodie surge</div>
             </button>
             <button type="button" data-preset="hypergrowth" class="preset-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 bg-white transition">
               <div class="text-xs font-bold text-slate-900">Aggressive Paid Scaling Scenario</div>
-              <div class="text-[11px] text-slate-600 mt-0.5">$2.15M Rev • Higher Meta spend, slight CPA pressure</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">₱2.15M Rev • Higher Meta spend, slight CPA pressure</div>
             </button>
           </div>
         </div>
@@ -979,6 +1060,13 @@
       category: "ALL",
       campaignFunnel: "ALL",
       showFullCampaigns: false,
+      fbShopifyMetrics: {
+        revenue: true,
+        orders: true,
+        fbClicks: true,
+        fbCtr: true,
+        fbReach: false
+      },
       corrX: "adSpend",
       corrY: "revenue",
       skuSearch: "",
@@ -989,11 +1077,12 @@
       revVisits: null,
       correlation: null,
       categoryMonthly: null,
-      paidVsOrganic: null
+      paidVsOrganic: null,
+      fbShopifyMulti: null
     };
 
-    const fmtCurrency = (num) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(num || 0);
-    const fmtCurrencyDec = (num) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num || 0);
+    const fmtCurrency = (num) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', maximumFractionDigits: 0 }).format(num || 0);
+    const fmtCurrencyDec = (num) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num || 0);
     const fmtNumber = (num) => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(num || 0);
     const fmtPct = (num) => `${(num || 0).toFixed(2)}%`;
 
@@ -1030,6 +1119,20 @@
         const totalCatRev = Object.values(m.categories || {}).reduce((a, b) => a + b, 0) || m.revenue || 1;
         const share = state.category === "ALL" ? 1 : ((m.categories && m.categories[state.category]) ? (m.categories[state.category] / totalCatRev) : 0.25);
 
+        // Aggregate monthly Facebook Clicks & Reach from campaign data (with fallback for custom CSV imports)
+        const monthCampaignAgg = (state.dataset.campaigns || [])
+          .filter(c => state.category === "ALL" || c.primaryCategory === "ALL" || c.primaryCategory === state.category)
+          .reduce((acc, c) => {
+            const row = (c.monthly || []).find(r => r.month === m.month);
+            if (row) {
+              const catScale = (state.category !== "ALL" && c.primaryCategory === "ALL") ? share : 1;
+              acc.clicks += Math.round((row.clicks || 0) * catScale);
+              acc.reach += Math.round((row.reach || 0) * catScale);
+              acc.impressions += Math.round((row.impressions || 0) * catScale);
+            }
+            return acc;
+          }, { clicks: 0, reach: 0, impressions: 0 });
+
         const rev = state.category === "ALL" ? m.revenue : Math.round((m.categories && m.categories[state.category]) || m.revenue * share);
         const visits = Math.round(m.visits * share);
         const orders = Math.max(1, Math.round(m.orders * share));
@@ -1038,6 +1141,9 @@
         const adSpend = Math.round((m.adSpend || 0) * share);
         const metaRevenue = Math.round((m.metaRevenue || 0) * share);
         const metaVisits = Math.round((m.metaVisits || 0) * share);
+        const fbClicks = monthCampaignAgg.clicks > 0 ? monthCampaignAgg.clicks : Math.round(metaVisits * 1.12);
+        const fbReach = monthCampaignAgg.reach > 0 ? monthCampaignAgg.reach : Math.round(fbClicks * 32);
+        const fbCtr = monthCampaignAgg.impressions > 0 ? (monthCampaignAgg.clicks / monthCampaignAgg.impressions) * 100 : (m.ctr || 1.84);
         const organicRevenue = Math.max(0, rev - metaRevenue);
         const cvr = visits > 0 ? (orders / visits) * 100 : 0;
         const aov = orders > 0 ? rev / orders : 0;
@@ -1061,7 +1167,10 @@
           aov,
           roas,
           returnRate,
-          grossMarginPct
+          grossMarginPct,
+          fbClicks,
+          fbReach,
+          fbCtr
         };
       });
     }
@@ -1112,181 +1221,171 @@
     }
 
     // =========================================================================
-    // 4. KPI & TABLE RENDERERS
+    // 4. DOM RENDERING FUNCTIONS (KPIS & TABLES)
     // =========================================================================
     function renderKPIs(months) {
-      const totRev = months.reduce((s, m) => s + m.revenue, 0);
-      const totDisc = months.reduce((s, m) => s + m.discounts, 0);
-      const totRet = months.reduce((s, m) => s + m.returns, 0);
-      const netSales = totRev - totDisc - totRet;
-      const totOrders = months.reduce((s, m) => s + m.orders, 0);
-      const totVisits = months.reduce((s, m) => s + m.visits, 0);
-      const totAdSpend = months.reduce((s, m) => s + m.adSpend, 0);
-      const totMetaRev = months.reduce((s, m) => s + m.metaRevenue, 0);
-      const totMetaVisits = months.reduce((s, m) => s + m.metaVisits, 0);
+      const sum = (key) => months.reduce((acc, m) => acc + (m[key] || 0), 0);
+      const totalRev = sum('revenue');
+      const totalOrders = sum('orders');
+      const totalVisits = sum('visits');
+      const totalDiscounts = sum('discounts');
+      const totalReturns = sum('returns');
+      const totalAdSpend = sum('adSpend');
+      const totalMetaRev = sum('metaRevenue');
+      const totalMetaVisits = sum('metaVisits');
 
-      const aov = totOrders > 0 ? totRev / totOrders : 0;
-      const cvr = totVisits > 0 ? (totOrders / totVisits) * 100 : 0;
-      const mer = totAdSpend > 0 ? totRev / totAdSpend : 0;
-      const cogs = totRev * 0.30;
-      const contribution = netSales - cogs - totAdSpend;
-      const contribPct = totRev > 0 ? (contribution / totRev) * 100 : 0;
+      const netSales = totalRev - totalDiscounts - totalReturns;
+      const aov = totalOrders > 0 ? totalRev / totalOrders : 0;
+      const cvr = totalVisits > 0 ? (totalOrders / totalVisits) * 100 : 0;
+      const mer = totalAdSpend > 0 ? totalRev / totalAdSpend : 0;
+      const cogs = totalRev * 0.30;
+      const contribution = netSales - cogs - totalAdSpend;
+      const contribPct = totalRev > 0 ? (contribution / totalRev) * 100 : 0;
 
-      // MoM Deltas (Last month vs Previous month)
-      const last = months[months.length - 1] || { revenue: 0, orders: 0, visits: 0, adSpend: 1 };
-      const prev = months[months.length - 2] || last;
-      const momPct = (curr, prior) => prior > 0 ? (((curr - prior) / prior) * 100).toFixed(1) : "0.0";
-      const revDelta = parseFloat(momPct(last.revenue, prev.revenue));
-      const ordDelta = parseFloat(momPct(last.orders, prev.orders));
-      const visDelta = parseFloat(momPct(last.visits, prev.visits));
+      const last = months[months.length - 1] || {};
+      const prev = months.length > 1 ? months[months.length - 2] : last;
+      const momPct = (currVal, prevVal) => prevVal > 0 ? (((currVal - prevVal) / prevVal) * 100) : 0;
+
+      const revMom = momPct(last.revenue, prev.revenue);
+      const ordMom = momPct(last.orders, prev.orders);
+      const visMom = momPct(last.visits, prev.visits);
       const lastMer = last.adSpend > 0 ? last.revenue / last.adSpend : 0;
       const prevMer = prev.adSpend > 0 ? prev.revenue / prev.adSpend : 0;
-      const merDelta = (lastMer - prevMer).toFixed(2);
+      const merDiff = lastMer - prevMer;
 
-      document.getElementById('kpiRevenue').textContent = fmtCurrency(totRev);
+      document.getElementById('kpiRevenue').textContent = fmtCurrency(totalRev);
       document.getElementById('kpiNetSales').textContent = fmtCurrency(netSales);
-      const revBadge = document.getElementById('kpiRevenueMom');
-      revBadge.textContent = `${revDelta >= 0 ? '+' : ''}${revDelta}% MoM`;
-      revBadge.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${revDelta >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
+      document.getElementById('kpiRevenueMom').textContent = `${revMom >= 0 ? '+' : ''}${revMom.toFixed(1)}% MoM`;
+      document.getElementById('kpiRevenueMom').className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${revMom >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
 
-      document.getElementById('kpiOrders').textContent = fmtNumber(totOrders);
+      document.getElementById('kpiOrders').textContent = fmtNumber(totalOrders);
       document.getElementById('kpiAov').textContent = fmtCurrencyDec(aov);
-      const ordBadge = document.getElementById('kpiOrdersMom');
-      ordBadge.textContent = `${ordDelta >= 0 ? '+' : ''}${ordDelta}% MoM`;
-      ordBadge.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${ordDelta >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
+      document.getElementById('kpiOrdersMom').textContent = `${ordMom >= 0 ? '+' : ''}${ordMom.toFixed(1)}% MoM`;
+      document.getElementById('kpiOrdersMom').className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${ordMom >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
 
-      document.getElementById('kpiVisits').textContent = fmtNumber(totVisits);
+      document.getElementById('kpiVisits').textContent = fmtNumber(totalVisits);
       document.getElementById('kpiCvr').textContent = fmtPct(cvr);
-      const visBadge = document.getElementById('kpiVisitsMom');
-      visBadge.textContent = `${visDelta >= 0 ? '+' : ''}${visDelta}% MoM`;
-      visBadge.className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${visDelta >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
+      document.getElementById('kpiVisitsMom').textContent = `${visMom >= 0 ? '+' : ''}${visMom.toFixed(1)}% MoM`;
+      document.getElementById('kpiVisitsMom').className = `inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${visMom >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`;
 
       document.getElementById('kpiMer').textContent = `${mer.toFixed(2)}x`;
       document.getElementById('kpiContribution').textContent = `${fmtCurrency(contribution)} (${contribPct.toFixed(1)}%)`;
-      const merBadge = document.getElementById('kpiMerMom');
-      merBadge.textContent = `${parseFloat(merDelta) >= 0 ? '+' : ''}${merDelta}x MoM`;
+      document.getElementById('kpiMerMom').textContent = `${merDiff >= 0 ? '+' : ''}${merDiff.toFixed(2)}x MoM`;
 
-      // Paid Social KPI Strip
-      const metaRoas = totAdSpend > 0 ? totMetaRev / totAdSpend : 0;
-      const adOrders = Math.round(totOrders * (totRev > 0 ? totMetaRev / totRev : 0.6));
-      const metaCpa = adOrders > 0 ? totAdSpend / adOrders : 0;
-      const avgCtr = months.reduce((s, m) => s + (m.ctr || 1.84), 0) / (months.length || 1);
-      const avgCpm = months.reduce((s, m) => s + (m.cpm || 16.4), 0) / (months.length || 1);
+      const metaRoas = totalAdSpend > 0 ? totalMetaRev / totalAdSpend : 0;
+      const metaOrders = Math.round(totalOrders * (totalRev > 0 ? totalMetaRev / totalRev : 0.6));
+      const metaCpa = metaOrders > 0 ? totalAdSpend / metaOrders : 0;
+      const avgCtr = months.length ? months.reduce((a, m) => a + (m.fbCtr || m.ctr || 0), 0) / months.length : 0;
+      const avgCpm = months.length ? months.reduce((a, m) => a + (m.cpm || 0), 0) / months.length : 0;
 
-      document.getElementById('metaSpend').textContent = fmtCurrency(totAdSpend);
-      document.getElementById('metaSpendShare').textContent = `${totRev > 0 ? ((totAdSpend / totRev) * 100).toFixed(1) : 0}% of Gross Rev`;
-      document.getElementById('metaRev').textContent = fmtCurrency(totMetaRev);
-      document.getElementById('metaRevShare').textContent = `${totRev > 0 ? ((totMetaRev / totRev) * 100).toFixed(1) : 0}% of Total Sales`;
+      document.getElementById('metaSpend').textContent = fmtCurrency(totalAdSpend);
+      document.getElementById('metaSpendShare').textContent = `${totalRev > 0 ? ((totalAdSpend / totalRev) * 100).toFixed(1) : 0}% of Gross Rev`;
+      document.getElementById('metaRev').textContent = fmtCurrency(totalMetaRev);
+      document.getElementById('metaRevShare').textContent = `${totalRev > 0 ? ((totalMetaRev / totalRev) * 100).toFixed(1) : 0}% of Total Sales`;
       document.getElementById('metaRoas').textContent = `${metaRoas.toFixed(2)}x`;
       document.getElementById('metaCpa').textContent = fmtCurrencyDec(metaCpa);
-      document.getElementById('metaPurchases').textContent = `${fmtNumber(adOrders)} Ad Orders`;
-      document.getElementById('metaTrafficShare').textContent = `${totVisits > 0 ? ((totMetaVisits / totVisits) * 100).toFixed(1) : 0}%`;
-      document.getElementById('metaVisits').textContent = `${fmtNumber(totMetaVisits)} Paid Visits`;
+      document.getElementById('metaPurchases').textContent = `${fmtNumber(metaOrders)} Ad Orders`;
+      document.getElementById('metaTrafficShare').textContent = `${totalVisits > 0 ? ((totalMetaVisits / totalVisits) * 100).toFixed(1) : 0}%`;
+      document.getElementById('metaVisits').textContent = `${fmtNumber(totalMetaVisits)} Paid Visits`;
       document.getElementById('metaCtr').textContent = `${avgCtr.toFixed(2)}%`;
       document.getElementById('metaCpm').textContent = `CPM: ${fmtCurrencyDec(avgCpm)}`;
     }
 
     function renderCampaignTables(months) {
       const campaigns = getFilteredCampaigns(months);
-      const tbody = document.getElementById('campaignsTableBody');
+      const summaryBody = document.getElementById('campaignsTableBody');
       const detailedBody = document.getElementById('detailedCampaignsTableBody');
       const badge = document.getElementById('detailedCampaignRangeBadge');
 
-      if (badge) badge.textContent = `Showing ${campaigns.length} Active Campaign${campaigns.length === 1 ? '' : 's'}`;
-
-      if (!campaigns.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-400">No Meta campaigns match the selected category & funnel filter.</td></tr>`;
-        detailedBody.innerHTML = `<tr><td colspan="15" class="py-6 text-center text-xs text-slate-400">No campaigns match current filters.</td></tr>`;
-        return;
+      if (badge) {
+        badge.textContent = `Showing ${campaigns.length} Campaign${campaigns.length === 1 ? '' : 's'}`;
       }
 
-      tbody.innerHTML = campaigns.map(c => {
-        const roasColor = c.roas >= 3.5 ? 'text-emerald-700 bg-emerald-50' : (c.roas >= 2.8 ? 'text-indigo-700 bg-indigo-50' : 'text-amber-700 bg-amber-50');
-        return `
-          <tr class="hover:bg-slate-50/80 transition">
-            <td class="py-2.5 pr-3">
-              <div class="font-semibold text-slate-900 text-xs sm:text-sm">${c.name}</div>
-              <div class="text-[11px] text-slate-500">${c.funnel} • ${c.objective}</div>
-            </td>
-            <td class="py-2.5 px-2 text-right font-medium text-slate-700">${fmtCurrency(c.spend)}</td>
-            <td class="py-2.5 px-2 text-right font-medium text-slate-700">${fmtNumber(c.orders)}</td>
-            <td class="py-2.5 px-2 text-right font-medium text-slate-700">${fmtCurrencyDec(c.cpa)}</td>
-            <td class="py-2.5 pl-2 text-right">
-              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${roasColor}">${c.roas.toFixed(2)}x</span>
-            </td>
-          </tr>
-        `;
-      }).join('');
+      if (summaryBody) {
+        summaryBody.innerHTML = campaigns.map(c => {
+          const roasColor = c.roas >= 3.5 ? 'text-emerald-600 font-bold' : (c.roas >= 2.8 ? 'text-indigo-600 font-semibold' : 'text-amber-600 font-semibold');
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-3 pr-3">
+                <div class="font-semibold text-slate-900 text-xs sm:text-sm">${c.name}</div>
+                <div class="text-[11px] text-slate-500">${c.funnel} • ${c.primaryCategory === 'ALL' ? 'Full Catalog' : c.primaryCategory}</div>
+              </td>
+              <td class="py-3 px-2 text-right font-medium text-slate-700">${fmtCurrency(c.spend)}</td>
+              <td class="py-3 px-2 text-right text-slate-700">${fmtNumber(c.orders)}</td>
+              <td class="py-3 px-2 text-right text-slate-700">${fmtCurrencyDec(c.cpa)}</td>
+              <td class="py-3 pl-2 text-right ${roasColor}">${c.roas.toFixed(2)}x</td>
+            </tr>
+          `;
+        }).join('');
+      }
 
-      detailedBody.innerHTML = campaigns.map(c => `
-        <tr class="hover:bg-slate-50/80 transition">
-          <td class="py-2.5 pr-3 font-semibold text-slate-900">${c.name}</td>
-          <td class="py-2.5 px-2 text-slate-600">${c.funnel}</td>
-          <td class="py-2.5 px-2 text-slate-600">${c.primaryCategory}</td>
-          <td class="py-2.5 px-2 text-right font-medium text-slate-800">${fmtCurrency(c.spend)}</td>
-          <td class="py-2.5 px-2 text-right text-slate-600">${fmtNumber(c.impressions)}</td>
-          <td class="py-2.5 px-2 text-right text-slate-600">${fmtNumber(c.reach)}</td>
-          <td class="py-2.5 px-2 text-right text-slate-600">${fmtNumber(c.clicks)}</td>
-          <td class="py-2.5 px-2 text-right text-slate-700">${c.ctr.toFixed(2)}%</td>
-          <td class="py-2.5 px-2 text-right text-slate-700">${fmtCurrencyDec(c.cpc)}</td>
-          <td class="py-2.5 px-2 text-right text-slate-700">${fmtNumber(c.atc)}</td>
-          <td class="py-2.5 px-2 text-right font-semibold text-slate-900">${fmtNumber(c.orders)}</td>
-          <td class="py-2.5 px-2 text-right text-slate-700">${fmtCurrencyDec(c.cpa)}</td>
-          <td class="py-2.5 px-2 text-right font-bold text-indigo-600">${fmtCurrency(c.revenue)}</td>
-          <td class="py-2.5 px-2 text-right font-bold text-emerald-700">${c.roas.toFixed(2)}x</td>
-          <td class="py-2.5 pl-2 text-right">
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${c.status}</span>
-          </td>
-        </tr>
-      `).join('');
+      if (detailedBody) {
+        detailedBody.innerHTML = campaigns.map(c => {
+          const statusBadge = c.status === 'Scaling'
+            ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
+            : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+          return `
+            <tr class="hover:bg-slate-50/80 transition">
+              <td class="py-2.5 pr-3 font-semibold text-slate-900">${c.name}</td>
+              <td class="py-2.5 px-2 text-slate-600">${c.objective} (${c.funnel})</td>
+              <td class="py-2.5 px-2 text-slate-600">${c.primaryCategory === 'ALL' ? 'All Categories' : c.primaryCategory}</td>
+              <td class="py-2.5 px-2 text-right font-medium text-slate-800">${fmtCurrency(c.spend)}</td>
+              <td class="py-2.5 px-2 text-right text-slate-600">${fmtNumber(c.impressions)}</td>
+              <td class="py-2.5 px-2 text-right text-slate-600">${fmtNumber(c.reach)}</td>
+              <td class="py-2.5 px-2 text-right text-slate-700">${fmtNumber(c.clicks)}</td>
+              <td class="py-2.5 px-2 text-right text-slate-700">${c.ctr.toFixed(2)}%</td>
+              <td class="py-2.5 px-2 text-right text-slate-700">${fmtCurrencyDec(c.cpc)}</td>
+              <td class="py-2.5 px-2 text-right text-slate-700">${fmtNumber(c.atc)}</td>
+              <td class="py-2.5 px-2 text-right font-semibold text-slate-800">${fmtNumber(c.orders)}</td>
+              <td class="py-2.5 px-2 text-right text-slate-700">${fmtCurrencyDec(c.cpa)}</td>
+              <td class="py-2.5 px-2 text-right font-semibold text-indigo-600">${fmtCurrency(c.revenue)}</td>
+              <td class="py-2.5 px-2 text-right font-bold text-emerald-600">${c.roas.toFixed(2)}x</td>
+              <td class="py-2.5 pl-2 text-right">
+                <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge}">${c.status}</span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
     }
 
     function renderCategoryTable(months) {
-      const categories = ["Hoodies & Outerwear", "Tops & Tees", "Bottoms", "Accessories"];
-      const catTotals = {};
-      categories.forEach(c => catTotals[c] = 0);
+      const tbody = document.getElementById('categoryTableBody');
+      if (!tbody) return;
+      const cats = ["Hoodies & Outerwear", "Tops & Tees", "Bottoms", "Accessories"];
+      const meta = state.dataset.categoryMeta || {};
 
-      months.forEach(m => {
-        categories.forEach(c => {
-          catTotals[c] += (m.categories && m.categories[c]) ? m.categories[c] : 0;
-        });
+      const totals = cats.map(cat => {
+        const rev = months.reduce((acc, m) => acc + ((m.categories && m.categories[cat]) || 0), 0);
+        const info = meta[cat] || { margin: 68, returnRate: 6, sellThrough: 82, avgPrice: 75 };
+        const units = Math.round(rev / (info.avgPrice || 75));
+        return { cat, rev, units, ...info };
       });
 
-      const grandTotal = Object.values(catTotals).reduce((a, b) => a + b, 0) || 1;
-      const meta = state.dataset.categoryMeta || {};
-      const tbody = document.getElementById('categoryTableBody');
-
-      tbody.innerHTML = categories.map(cat => {
-        const rev = catTotals[cat];
-        const share = (rev / grandTotal) * 100;
-        const info = meta[cat] || { margin: 68.0, returnRate: 6.0, sellThrough: 82.0, avgPrice: 80 };
-        const units = Math.round(rev / (info.avgPrice || 80));
-        const isSelected = state.category === cat;
-
+      const grandTotal = totals.reduce((acc, t) => acc + t.rev, 0) || 1;
+      tbody.innerHTML = totals.map(t => {
+        const share = (t.rev / grandTotal) * 100;
+        const isSelected = state.category === t.cat;
         return `
-          <tr data-cat="${cat}" class="category-row cursor-pointer transition ${isSelected ? 'bg-indigo-50/70' : 'hover:bg-slate-50'}">
-            <td class="py-3 pr-4">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-slate-900">${cat}</span>
-                ${isSelected ? '<span class="px-2 py-0.5 text-[10px] font-bold rounded bg-indigo-600 text-white">Filtered</span>' : ''}
-              </div>
+          <tr data-cat="${t.cat}" class="cat-row cursor-pointer transition ${isSelected ? 'bg-indigo-50/80 font-semibold' : 'hover:bg-slate-50'}">
+            <td class="py-3 pr-4 font-semibold text-slate-900 flex items-center gap-2">
+              <span>${t.cat}</span>
+              ${isSelected ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-600 text-white">Filtered</span>' : ''}
             </td>
-            <td class="py-3 px-3 text-right font-bold text-slate-900">${fmtCurrency(rev)}</td>
+            <td class="py-3 px-3 text-right font-bold text-slate-900">${fmtCurrency(t.rev)}</td>
             <td class="py-3 px-3 text-right text-slate-600">${share.toFixed(1)}%</td>
-            <td class="py-3 px-3 text-right text-slate-700">${fmtNumber(units)}</td>
-            <td class="py-3 px-3 text-right font-semibold text-emerald-700">${info.margin.toFixed(1)}%</td>
-            <td class="py-3 px-3 text-right text-slate-600">${info.returnRate.toFixed(1)}%</td>
-            <td class="py-3 pl-3 text-right">
-              <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-800">${info.sellThrough.toFixed(1)}%</span>
-            </td>
+            <td class="py-3 px-3 text-right text-slate-700">${fmtNumber(t.units)}</td>
+            <td class="py-3 px-3 text-right font-semibold text-emerald-700">${t.margin.toFixed(1)}%</td>
+            <td class="py-3 px-3 text-right ${t.returnRate > 8.5 ? 'text-amber-600 font-semibold' : 'text-slate-600'}">${t.returnRate.toFixed(1)}%</td>
+            <td class="py-3 pl-3 text-right font-semibold text-indigo-600">${t.sellThrough.toFixed(1)}%</td>
           </tr>
         `;
       }).join('');
 
-      document.querySelectorAll('.category-row').forEach(row => {
+      tbody.querySelectorAll('.cat-row').forEach(row => {
         row.addEventListener('click', () => {
-          const clicked = row.getAttribute('data-cat');
-          state.category = (state.category === clicked) ? "ALL" : clicked;
+          const clickedCat = row.getAttribute('data-cat');
+          state.category = state.category === clickedCat ? 'ALL' : clickedCat;
           document.getElementById('categorySelect').value = state.category;
           refreshDashboard();
         });
@@ -1294,147 +1393,227 @@
     }
 
     function renderSkuTable() {
-      const timeframeFactor = state.timeframe === "12m" ? 1 : (state.timeframe === "6m" ? 0.54 : 0.26);
-      let list = (state.dataset.products || [])
-        .filter(p => state.category === "ALL" || p.category === state.category)
+      const tbody = document.getElementById('skuTableBody');
+      if (!tbody) return;
+      const tfScale = state.timeframe === '12m' ? 1 : (state.timeframe === '6m' ? 0.54 : 0.27);
+
+      let items = (state.dataset.products || [])
+        .filter(p => state.category === 'ALL' || p.category === state.category)
         .filter(p => !state.skuSearch || p.name.toLowerCase().includes(state.skuSearch) || p.sku.toLowerCase().includes(state.skuSearch))
         .map(p => {
-          const views = Math.round(p.views * timeframeFactor);
-          const units = Math.round(p.units * timeframeFactor);
-          const revenue = Math.round(p.revenue * timeframeFactor);
-          const prodCvr = views > 0 ? (units / views) * 100 : 0;
-          return { ...p, views, units, revenue, prodCvr };
+          const views = Math.round(p.views * tfScale);
+          const units = Math.round(p.units * tfScale);
+          const revenue = Math.round(p.revenue * tfScale);
+          const cvr = views > 0 ? (units / views) * 100 : 0;
+          return { ...p, views, units, revenue, cvr };
         });
 
-      list.sort((a, b) => {
-        if (state.skuSort === "revenueAsc") return a.revenue - b.revenue;
-        if (state.skuSort === "atcDesc") return b.atcRate - a.atcRate;
-        if (state.skuSort === "viewsDesc") return b.views - a.views;
-        if (state.skuSort === "cvrAsc") return a.prodCvr - b.prodCvr;
-        return b.revenue - a.revenue;
-      });
+      const sorters = {
+        revenueDesc: (a, b) => b.revenue - a.revenue,
+        revenueAsc: (a, b) => a.revenue - b.revenue,
+        atcDesc: (a, b) => b.atcRate - a.atcRate,
+        viewsDesc: (a, b) => b.views - a.views,
+        cvrAsc: (a, b) => a.cvr - b.cvr
+      };
+      items.sort(sorters[state.skuSort] || sorters.revenueDesc);
 
-      const tbody = document.getElementById('skuTableBody');
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">No SKUs match your current filter/search.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map(p => {
-        let statusClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
-        if (p.stockStatus.includes("Low") || p.stockStatus.includes("Restock")) statusClass = "bg-rose-50 text-rose-700 border-rose-200";
-        else if (p.stockStatus.includes("Slow") || p.stockStatus.includes("Low CVR")) statusClass = "bg-amber-50 text-amber-700 border-amber-200";
-
+      tbody.innerHTML = items.map(p => {
+        const isAlert = p.stockStatus.includes('Low') || p.stockStatus.includes('Restock') || p.stockStatus.includes('Slow');
+        const badgeCls = isAlert
+          ? 'bg-amber-50 text-amber-700 border-amber-200'
+          : 'bg-emerald-50 text-emerald-700 border-emerald-200';
         return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3 pr-3">
               <div class="font-semibold text-slate-900">${p.name}</div>
-              <div class="text-[11px] font-mono text-slate-400">${p.sku}</div>
+              <div class="text-[11px] font-mono text-slate-400">${p.sku} • Product CVR: ${p.cvr.toFixed(2)}%</div>
             </td>
             <td class="py-3 px-2 text-xs text-slate-600">${p.category}</td>
             <td class="py-3 px-2 text-right text-slate-700">${fmtNumber(p.views)}</td>
-            <td class="py-3 px-2 text-right font-semibold text-indigo-600">${p.atcRate.toFixed(1)}%</td>
+            <td class="py-3 px-2 text-right font-semibold ${p.atcRate < 6 ? 'text-rose-600' : 'text-slate-800'}">${p.atcRate.toFixed(1)}%</td>
             <td class="py-3 px-2 text-right text-slate-700">${fmtNumber(p.units)}</td>
             <td class="py-3 px-2 text-right font-bold text-slate-900">${fmtCurrency(p.revenue)}</td>
             <td class="py-3 pl-2 text-right">
-              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusClass}">${p.stockStatus}</span>
+              <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeCls}">${p.stockStatus}</span>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    // =========================================================================
-    // 5. CHART.JS VISUALIZATION ENGINE
-    // =========================================================================
+    function drawFallbackCanvasChart(canvas, labels, seriesList) {
+      if (!canvas) return;
+      const rect = canvas.parentElement ? canvas.parentElement.getBoundingClientRect() : { width: 600, height: 280 };
+      const width = Math.max(300, Math.floor(rect.width || 600));
+      const height = Math.max(200, Math.floor(rect.height || 280));
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.clearRect(0, 0, width, height);
+      const pad = { top: 20, right: 24, bottom: 30, left: 42 };
+      const plotW = Math.max(50, width - pad.left - pad.right);
+      const plotH = Math.max(50, height - pad.top - pad.bottom);
+
+      // Subtle horizontal grid lines
+      ctx.strokeStyle = '#F1F5F9';
+      ctx.lineWidth = 1;
+      for (let g = 0; g <= 4; g++) {
+        const gy = pad.top + (plotH / 4) * g;
+        ctx.beginPath();
+        ctx.moveTo(pad.left, gy);
+        ctx.lineTo(pad.left + plotW, gy);
+        ctx.stroke();
+      }
+
+      // X-axis labels
+      ctx.fillStyle = '#64748B';
+      ctx.font = '11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      const stepX = plotW / Math.max(1, labels.length);
+      labels.forEach((lbl, idx) => {
+        const x = pad.left + stepX * idx + stepX / 2;
+        ctx.fillText(lbl, x, height - 10);
+      });
+
+      // Draw each series normalized to its own min/max
+      seriesList.forEach((s, sIdx) => {
+        const vals = s.data || [];
+        if (!vals.length) return;
+        const maxVal = Math.max(...vals, 1);
+        const minVal = 0;
+        const span = maxVal - minVal || 1;
+
+        if (s.type === 'bar') {
+          const barW = Math.max(6, (stepX * 0.55) / Math.max(1, seriesList.filter(x => x.type === 'bar').length));
+          ctx.fillStyle = s.color || '#0F172A';
+          vals.forEach((v, idx) => {
+            const h = ((v - minVal) / span) * plotH;
+            const x = pad.left + stepX * idx + (stepX - barW) / 2;
+            const y = pad.top + plotH - h;
+            ctx.fillRect(x, y, barW, h);
+          });
+        } else {
+          ctx.strokeStyle = s.color || '#4F46E5';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          vals.forEach((v, idx) => {
+            const x = pad.left + stepX * idx + stepX / 2;
+            const y = pad.top + plotH - ((v - minVal) / span) * plotH;
+            if (idx === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+
+          ctx.fillStyle = s.color || '#4F46E5';
+          vals.forEach((v, idx) => {
+            const x = pad.left + stepX * idx + stepX / 2;
+            const y = pad.top + plotH - ((v - minVal) / span) * plotH;
+            ctx.beginPath();
+            ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+      });
+    }
+
     function renderCharts(months) {
-      if (typeof window.Chart === 'undefined') return;
       const labels = months.map(m => m.month);
+      const hasChartJs = typeof window.Chart !== 'undefined';
 
       // Chart 1: Revenue, Store Visits & CVR
       const ctx1 = document.getElementById('revVisitsChart');
       if (ctx1) {
-        if (chartInstances.revVisits) chartInstances.revVisits.destroy();
-        chartInstances.revVisits = new Chart(ctx1, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              {
-                label: 'Gross Revenue ($)',
-                data: months.map(m => m.revenue),
-                backgroundColor: '#0F172A',
-                borderRadius: 6,
-                yAxisID: 'y',
-                order: 2
-              },
-              {
-                label: 'Store Visits',
-                data: months.map(m => m.visits),
-                type: 'line',
-                borderColor: '#6366F1',
-                backgroundColor: '#6366F1',
-                borderWidth: 2.5,
-                tension: 0.35,
-                pointRadius: 3,
-                yAxisID: 'y1',
-                order: 1
-              },
-              {
-                label: 'CVR (%)',
-                data: months.map(m => Number(m.cvr.toFixed(2))),
-                type: 'line',
-                borderColor: '#10B981',
-                backgroundColor: '#10B981',
-                borderWidth: 2,
-                borderDash: [4, 4],
-                tension: 0.35,
-                pointRadius: 3,
-                yAxisID: 'y2',
-                order: 0
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { grid: { display: false } },
-              y: {
-                type: 'linear',
-                position: 'left',
-                ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
-                grid: { color: '#F1F5F9' }
-              },
-              y1: {
-                type: 'linear',
-                position: 'right',
-                ticks: { callback: v => (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
-                grid: { drawOnChartArea: false }
-              },
-              y2: {
-                type: 'linear',
-                display: false,
-                min: 0,
-                max: 5
+        if (!hasChartJs) {
+          drawFallbackCanvasChart(ctx1, labels, [
+            { type: 'bar', color: '#0F172A', data: months.map(m => m.revenue) },
+            { type: 'line', color: '#6366F1', data: months.map(m => m.visits) },
+            { type: 'line', color: '#10B981', data: months.map(m => m.cvr) }
+          ]);
+        } else {
+          if (chartInstances.revVisits) chartInstances.revVisits.destroy();
+          chartInstances.revVisits = new Chart(ctx1, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: 'Gross Revenue ($)',
+                  data: months.map(m => m.revenue),
+                  backgroundColor: '#0F172A',
+                  borderRadius: 6,
+                  yAxisID: 'y',
+                  order: 2
+                },
+                {
+                  label: 'Store Visits',
+                  data: months.map(m => m.visits),
+                  type: 'line',
+                  borderColor: '#6366F1',
+                  backgroundColor: '#6366F1',
+                  borderWidth: 2.5,
+                  tension: 0.35,
+                  pointRadius: 3,
+                  yAxisID: 'y1',
+                  order: 1
+                },
+                {
+                  label: 'CVR (%)',
+                  data: months.map(m => Number(m.cvr.toFixed(2))),
+                  type: 'line',
+                  borderColor: '#10B981',
+                  backgroundColor: '#10B981',
+                  borderWidth: 2,
+                  borderDash: [4, 4],
+                  tension: 0.35,
+                  pointRadius: 3,
+                  yAxisID: 'y2',
+                  order: 0
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { grid: { display: false } },
+                y: {
+                  type: 'linear',
+                  position: 'left',
+                  ticks: { callback: v => '₱' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
+                  grid: { color: '#F1F5F9' }
+                },
+                y1: {
+                  type: 'linear',
+                  position: 'right',
+                  ticks: { callback: v => (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
+                  grid: { drawOnChartArea: false }
+                },
+                y2: {
+                  type: 'linear',
+                  display: false,
+                  min: 0,
+                  max: 5
+                }
               }
             }
-          }
-        });
+          });
+        }
       }
 
       // Chart 2: Interactive Correlation Explorer
       const metricLabels = {
-        adSpend: 'Facebook Ad Spend ($)',
+        adSpend: 'Facebook Ad Spend (₱)',
         visits: 'Store Visits',
         orders: 'Total Orders',
-        aov: 'Average Order Value ($)',
-        discounts: 'Promo Discounts ($)',
+        aov: 'Average Order Value (₱)',
+        discounts: 'Promo Discounts (₱)',
         returnRate: 'Return Rate (%)',
-        revenue: 'Total Gross Revenue ($)',
-        organicRevenue: 'Organic / Direct Rev ($)',
+        revenue: 'Total Gross Revenue (₱)',
+        organicRevenue: 'Organic / Direct Rev (₱)',
         cvr: 'Conversion Rate (%)',
         grossMarginPct: 'Gross Margin (%)',
         roas: 'Meta ROAS (x)'
@@ -1456,279 +1635,285 @@
 
       const ctx2 = document.getElementById('correlationChart');
       if (ctx2) {
-        if (chartInstances.correlation) chartInstances.correlation.destroy();
-        chartInstances.correlation = new Chart(ctx2, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              {
-                label: metricLabels[state.corrX],
-                data: xSeries,
-                backgroundColor: 'rgba(99, 102, 241, 0.25)',
-                borderColor: '#6366F1',
-                borderWidth: 1.5,
-                borderRadius: 5,
-                yAxisID: 'y'
-              },
-              {
-                label: metricLabels[state.corrY],
-                data: ySeries,
-                type: 'line',
-                borderColor: '#0F172A',
-                backgroundColor: '#0F172A',
-                borderWidth: 2.5,
-                tension: 0.35,
-                pointRadius: 3,
-                yAxisID: 'y1'
+        if (!hasChartJs) {
+          drawFallbackCanvasChart(ctx2, labels, [
+            { type: 'bar', color: 'rgba(99, 102, 241, 0.45)', data: xSeries },
+            { type: 'line', color: '#0F172A', data: ySeries }
+          ]);
+        } else {
+          if (chartInstances.correlation) chartInstances.correlation.destroy();
+          chartInstances.correlation = new Chart(ctx2, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: metricLabels[state.corrX],
+                  data: xSeries,
+                  backgroundColor: 'rgba(99, 102, 241, 0.25)',
+                  borderColor: '#6366F1',
+                  borderWidth: 1.5,
+                  borderRadius: 5,
+                  yAxisID: 'y'
+                },
+                {
+                  label: metricLabels[state.corrY],
+                  data: ySeries,
+                  type: 'line',
+                  borderColor: '#0F172A',
+                  backgroundColor: '#0F172A',
+                  borderWidth: 2.5,
+                  tension: 0.35,
+                  pointRadius: 3,
+                  yAxisID: 'y1'
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+                y: { position: 'left', ticks: { font: { size: 10 } }, grid: { color: '#F1F5F9' } },
+                y1: { position: 'right', ticks: { font: { size: 10 } }, grid: { drawOnChartArea: false } }
               }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-              y: { position: 'left', ticks: { font: { size: 10 } }, grid: { color: '#F1F5F9' } },
-              y1: { position: 'right', ticks: { font: { size: 10 } }, grid: { drawOnChartArea: false } }
             }
-          }
-        });
+          });
+        }
       }
 
       // Chart 3: Monthly Revenue by Apparel Category (Stacked Bar)
       const ctx3 = document.getElementById('categoryMonthlyChart');
       if (ctx3) {
-        if (chartInstances.categoryMonthly) chartInstances.categoryMonthly.destroy();
-        chartInstances.categoryMonthly = new Chart(ctx3, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              {
-                label: 'Hoodies & Outerwear',
-                data: months.map(m => (m.categories && m.categories['Hoodies & Outerwear']) || 0),
-                backgroundColor: '#4F46E5',
-                borderRadius: 4
-              },
-              {
-                label: 'Tops & Tees',
-                data: months.map(m => (m.categories && m.categories['Tops & Tees']) || 0),
-                backgroundColor: '#10B981',
-                borderRadius: 4
-              },
-              {
-                label: 'Bottoms',
-                data: months.map(m => (m.categories && m.categories['Bottoms']) || 0),
-                backgroundColor: '#F59E0B',
-                borderRadius: 4
-              },
-              {
-                label: 'Accessories',
-                data: months.map(m => (m.categories && m.categories['Accessories']) || 0),
-                backgroundColor: '#94A3B8',
-                borderRadius: 4
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { stacked: true, grid: { display: false } },
-              y: {
-                stacked: true,
-                ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
-                grid: { color: '#F1F5F9' }
+        if (!hasChartJs) {
+          drawFallbackCanvasChart(ctx3, labels, [
+            { type: 'bar', color: '#4F46E5', data: months.map(m => m.revenue) }
+          ]);
+        } else {
+          if (chartInstances.categoryMonthly) chartInstances.categoryMonthly.destroy();
+          chartInstances.categoryMonthly = new Chart(ctx3, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: 'Hoodies & Outerwear',
+                  data: months.map(m => (m.categories && m.categories['Hoodies & Outerwear']) || 0),
+                  backgroundColor: '#4F46E5',
+                  borderRadius: 4
+                },
+                {
+                  label: 'Tops & Tees',
+                  data: months.map(m => (m.categories && m.categories['Tops & Tees']) || 0),
+                  backgroundColor: '#10B981',
+                  borderRadius: 4
+                },
+                {
+                  label: 'Bottoms',
+                  data: months.map(m => (m.categories && m.categories['Bottoms']) || 0),
+                  backgroundColor: '#F59E0B',
+                  borderRadius: 4
+                },
+                {
+                  label: 'Accessories',
+                  data: months.map(m => (m.categories && m.categories['Accessories']) || 0),
+                  backgroundColor: '#94A3B8',
+                  borderRadius: 4
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { stacked: true, grid: { display: false } },
+                y: {
+                  stacked: true,
+                  ticks: { callback: v => '₱' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
+                  grid: { color: '#F1F5F9' }
+                }
               }
             }
-          }
-        });
+          });
+        }
       }
 
       // Chart 4: Paid Social vs Organic / Direct Sales Impact
       const ctx4 = document.getElementById('paidVsOrganicChart');
       if (ctx4) {
-        if (chartInstances.paidVsOrganic) chartInstances.paidVsOrganic.destroy();
-        chartInstances.paidVsOrganic = new Chart(ctx4, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              {
-                label: 'Meta Ads Attributed Rev',
-                data: months.map(m => m.metaRevenue),
-                backgroundColor: '#4F46E5',
-                borderRadius: 5
-              },
-              {
-                label: 'Organic / Direct Rev',
-                data: months.map(m => m.organicRevenue),
-                backgroundColor: '#34D399',
-                borderRadius: 5
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { display: false } },
-            scales: {
-              x: { stacked: true, grid: { display: false } },
-              y: {
-                stacked: true,
-                ticks: { callback: v => '$' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
-                grid: { color: '#F1F5F9' }
+        if (!hasChartJs) {
+          drawFallbackCanvasChart(ctx4, labels, [
+            { type: 'bar', color: '#4F46E5', data: months.map(m => m.metaRevenue) },
+            { type: 'line', color: '#10B981', data: months.map(m => m.organicRevenue) }
+          ]);
+        } else {
+          if (chartInstances.paidVsOrganic) chartInstances.paidVsOrganic.destroy();
+          chartInstances.paidVsOrganic = new Chart(ctx4, {
+            type: 'bar',
+            data: {
+              labels,
+              datasets: [
+                {
+                  label: 'Meta Ads Attributed Rev',
+                  data: months.map(m => m.metaRevenue),
+                  backgroundColor: '#4F46E5',
+                  borderRadius: 5
+                },
+                {
+                  label: 'Organic / Direct Rev',
+                  data: months.map(m => m.organicRevenue),
+                  backgroundColor: '#34D399',
+                  borderRadius: 5
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { stacked: true, grid: { display: false } },
+                y: {
+                  stacked: true,
+                  ticks: { callback: v => '₱' + (v / 1000).toFixed(0) + 'k', font: { size: 11 } },
+                  grid: { color: '#F1F5F9' }
+                }
               }
             }
+          });
+        }
+      }
+
+      // Chart 5: Monthly FB Engagement (CTR, Clicks, Reach) vs Shopify Sales & Revenue (Dedicated Y-Axes)
+      const ctx5 = document.getElementById('fbEngagementShopifyChart') || document.getElementById('fbShopifyMultiAxisChart');
+      if (ctx5) {
+        const active = state.fbShopifyMetrics;
+        const metricDefs = [
+          {
+            key: 'revenue',
+            label: 'Shopify Revenue (₱)',
+            yAxisID: 'yRevenue',
+            color: '#0F172A',
+            type: 'bar',
+            position: 'left',
+            data: months.map(m => m.revenue),
+            tickFmt: v => '₱' + (v / 1000).toFixed(0) + 'k'
+          },
+          {
+            key: 'orders',
+            label: 'Shopify Sales (Orders)',
+            yAxisID: 'yOrders',
+            color: '#10B981',
+            type: 'line',
+            position: 'right',
+            data: months.map(m => m.orders),
+            tickFmt: v => fmtNumber(v)
+          },
+          {
+            key: 'fbClicks',
+            label: 'FB Link Clicks',
+            yAxisID: 'yClicks',
+            color: '#4F46E5',
+            type: 'line',
+            position: 'left',
+            data: months.map(m => m.fbClicks),
+            tickFmt: v => (v / 1000).toFixed(0) + 'k'
+          },
+          {
+            key: 'fbCtr',
+            label: 'FB CTR (%)',
+            yAxisID: 'yCtr',
+            color: '#F59E0B',
+            type: 'line',
+            position: 'right',
+            data: months.map(m => Number(m.fbCtr.toFixed(2))),
+            tickFmt: v => v.toFixed(1) + '%'
+          },
+          {
+            key: 'fbReach',
+            label: 'FB Reach',
+            yAxisID: 'yReach',
+            color: '#E11D48',
+            type: 'line',
+            position: 'right',
+            data: months.map(m => m.fbReach),
+            tickFmt: v => (v / 1000).toFixed(0) + 'k'
           }
-        });
+        ];
+
+        const enabledDefs = metricDefs.filter(d => active[d.key]);
+        if (!hasChartJs) {
+          drawFallbackCanvasChart(ctx5, labels, enabledDefs.map(d => ({
+            type: d.type,
+            color: d.color,
+            data: d.data
+          })));
+        } else {
+          if (chartInstances.fbShopifyMulti) chartInstances.fbShopifyMulti.destroy();
+          const datasets = enabledDefs.map(d => ({
+            label: d.label,
+            data: d.data,
+            type: d.type,
+            yAxisID: d.yAxisID,
+            backgroundColor: d.type === 'bar' ? 'rgba(15, 23, 42, 0.85)' : d.color,
+            borderColor: d.color,
+            borderWidth: d.type === 'bar' ? 0 : 2.5,
+            borderRadius: d.type === 'bar' ? 5 : 0,
+            tension: 0.35,
+            pointRadius: d.type === 'bar' ? 0 : 3.5,
+            order: d.type === 'bar' ? 2 : 1
+          }));
+
+          const scales = { x: { grid: { display: false } } };
+          enabledDefs.forEach((d, idx) => {
+            scales[d.yAxisID] = {
+              type: 'linear',
+              display: true,
+              position: d.position,
+              title: {
+                display: true,
+                text: d.label,
+                color: d.color,
+                font: { size: 10, weight: 'bold' }
+              },
+              ticks: {
+                color: d.color,
+                font: { size: 10 },
+                callback: d.tickFmt
+              },
+              grid: {
+                drawOnChartArea: idx === 0,
+                color: '#F1F5F9'
+              }
+            };
+          });
+
+          chartInstances.fbShopifyMulti = new Chart(ctx5, {
+            type: 'bar',
+            data: { labels, datasets },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: 'index', intersect: false },
+              plugins: { legend: { display: false } },
+              scales
+            }
+          });
+        }
       }
 
       // Post-paint resize pass for reliable canvas sizing
-      requestAnimationFrame(() => {
-        Object.values(chartInstances).forEach(chart => {
-          if (chart && typeof chart.resize === 'function') chart.resize();
+      if (hasChartJs) {
+        requestAnimationFrame(() => {
+          Object.values(chartInstances).forEach(chart => {
+            if (chart && typeof chart.resize === 'function') chart.resize();
+          });
         });
-      });
-    }
-
-    // =========================================================================
-    // 6. GEMINI AI ANALYST INTEGRATION (LIVE DATA GROUNDED + SMART FALLBACK)
-    // =========================================================================
-    function formatSimpleMarkdown(text) {
-      return text
-        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-        .replace(/^## (.*$)/gim, '<h3>$1</h3>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/`(.*?)`/g, '<code>$1</code>')
-        .replace(/^\* (.*$)/gim, '<li>$1</li>')
-        .replace(/^- (.*$)/gim, '<li>$1</li>')
-        .replace(/(<li>.*<\/li>)/gms, '<ul>$1</ul>')
-        .replace(/\n{2,}/g, '</p><p>')
-        .replace(/^(?!<h3>|<ul>|<p>)(.+)$/gim, '<p>$1</p>');
-    }
-
-    function generateLocalGroundedAnalysis(question, months, campaigns) {
-      const totRev = months.reduce((s, m) => s + m.revenue, 0);
-      const totSpend = months.reduce((s, m) => s + m.adSpend, 0);
-      const totMetaRev = months.reduce((s, m) => s + m.metaRevenue, 0);
-      const mer = totSpend > 0 ? (totRev / totSpend).toFixed(2) : "0.00";
-      const roas = totSpend > 0 ? (totMetaRev / totSpend).toFixed(2) : "0.00";
-      const topCamp = campaigns[0] || { name: "Advantage+ Shopping", roas: 3.2, spend: 50000 };
-      const lowCvrSku = (state.dataset.products || []).find(p => p.atcRate < 6.0) || { name: "Raw Hem Carpenter Denim", views: 48600, atcRate: 5.2 };
-
-      return `
-### Executive Summary for Staff Co. (${state.timeframe.toUpperCase()} • ${state.category})
-Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue across **${months.length} months**), here are the key takeaways addressing *"${question}"*:
-
-* **Paid Acquisition & Halo Lift:** Meta Ads generated **${fmtCurrency(totMetaRev)}** in direct attributed sales on **${fmtCurrency(totSpend)}** spend (**${roas}x in-platform ROAS**), while supporting a blended **${mer}x MER** across organic and direct channels.
-* **Top Performing Campaign:** **${topCamp.name}** leads revenue volume at **${topCamp.roas.toFixed(2)}x ROAS**. Shifting 10–15% of lower-efficiency prospecting budget into Retargeting DPA and Advantage+ during peak seasonal drops will protect contribution margin.
-* **Merchandising & SKU Action:** **${lowCvrSku.name}** attracts strong traffic (**${fmtNumber(lowCvrSku.views)}** views) but converts below benchmark (**${lowCvrSku.atcRate}% ATC**). Adding size/fit video social proof and restocking low-inventory outerwear bestsellers will lift overall store conversion rate.
-      `.trim();
-    }
-
-    async function handleAskGemini(promptText) {
-      const initEl = document.getElementById('geminiInitialState');
-      const loadEl = document.getElementById('geminiLoadingState');
-      const respEl = document.getElementById('geminiResponseContent');
-      const submitBtn = document.getElementById('geminiSubmitBtn');
-
-      initEl.classList.add('hidden');
-      respEl.classList.add('hidden');
-      loadEl.classList.remove('hidden');
-      submitBtn.disabled = true;
-
-      const months = getFilteredMonths();
-      const campaigns = getFilteredCampaigns(months);
-      const rawKey = (document.getElementById('customApiKeyInput').value || localStorage.getItem('staffco_gemini_api_key') || "").trim();
-      const cleanKey = rawKey.replace(/^['"]+|['"]+$/g, '');
-
-      const contextPayload = {
-        brand: "Staff Co.",
-        timeframe: state.timeframe,
-        categoryFilter: state.category,
-        monthlySummary: months.map(m => ({
-          month: m.month,
-          revenue: m.revenue,
-          visits: m.visits,
-          orders: m.orders,
-          cvr: Number(m.cvr.toFixed(2)),
-          adSpend: m.adSpend,
-          metaRevenue: m.metaRevenue
-        })),
-        topCampaigns: campaigns.slice(0, 6).map(c => ({
-          name: c.name,
-          funnel: c.funnel,
-          spend: c.spend,
-          orders: c.orders,
-          roas: Number(c.roas.toFixed(2))
-        })),
-        products: (state.dataset.products || []).slice(0, 8)
-      };
-
-      const requestBody = JSON.stringify({
-        contents: [{
-          parts: [{
-            text: `You are an expert e-commerce & Meta Ads growth analyst for the clothing brand "Staff Co.". Analyze the following live JSON store metrics and answer the founder's question concisely with bullet points and exact numbers.\n\nSTORE DATA:\n${JSON.stringify(contextPayload)}\n\nQUESTION: ${promptText}`
-          }]
-        }]
-      });
-
-      const callGeminiModel = async (modelName) => {
-        const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
-        const endpoint = cleanKey ? `${baseUrl}?key=${encodeURIComponent(cleanKey)}` : baseUrl;
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: requestBody
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          const errMsg = data?.error?.message || `HTTP ${response.status}`;
-          const err = new Error(errMsg);
-          err.status = response.status;
-          throw err;
-        }
-        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!aiText) throw new Error("Empty response returned by Gemini.");
-        return aiText;
-      };
-
-      try {
-        let aiText;
-        try {
-          aiText = await callGeminiModel('gemini-3.5-flash');
-        } catch (primaryErr) {
-          if (primaryErr.status === 404) {
-            aiText = await callGeminiModel('gemini-3-flash-preview');
-          } else {
-            throw primaryErr;
-          }
-        }
-        respEl.innerHTML = formatSimpleMarkdown(aiText);
-      } catch (err) {
-        if (cleanKey) {
-          respEl.innerHTML = `
-            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1.5">
-              <div class="font-bold">Gemini API Request Failed</div>
-              <div>${err.message}</div>
-              <div class="text-rose-600">Double-check that your API key is active in Google AI Studio without restrictive HTTP referrer blocks.</div>
-            </div>
-          `;
-        } else {
-          const fallbackMd = generateLocalGroundedAnalysis(promptText, months, campaigns);
-          respEl.innerHTML = formatSimpleMarkdown(fallbackMd);
-        }
-      } finally {
-        loadEl.classList.add('hidden');
-        respEl.classList.remove('hidden');
-        submitBtn.disabled = false;
       }
     }
 
@@ -1752,11 +1937,11 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
     function refreshDashboard() {
       updateBadges();
       const months = getFilteredMonths();
-      renderKPIs(months);
-      renderCampaignTables(months);
-      renderCategoryTable(months);
-      renderSkuTable();
-      renderCharts(months);
+      try { renderKPIs(months); } catch (e) { console.error("KPI render error:", e); }
+      try { renderCampaignTables(months); } catch (e) { console.error("Campaign table error:", e); }
+      try { renderCategoryTable(months); } catch (e) { console.error("Category table error:", e); }
+      try { renderSkuTable(); } catch (e) { console.error("SKU table error:", e); }
+      try { renderCharts(months); } catch (e) { console.error("Charts render error:", e); }
     }
 
     function parseAndApplyCustomData(rawText) {
@@ -1845,6 +2030,31 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
         renderCampaignTables(getFilteredMonths());
       });
 
+      // FB vs Shopify Multi-Y-Axis Metric Toggle Pills
+      const toggleStyleMap = {
+        revenue: 'bg-slate-900 text-white border-slate-900',
+        orders: 'bg-emerald-600 text-white border-emerald-600',
+        fbClicks: 'bg-indigo-600 text-white border-indigo-600',
+        fbCtr: 'bg-amber-500 text-white border-amber-500',
+        fbReach: 'bg-rose-600 text-white border-rose-600'
+      };
+      document.querySelectorAll('.fb-metric-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const metric = btn.getAttribute('data-metric');
+          const activeCount = Object.values(state.fbShopifyMetrics).filter(Boolean).length;
+          if (state.fbShopifyMetrics[metric] && activeCount <= 1) {
+            showToast("At least one metric must remain active on the chart.", true);
+            return;
+          }
+          state.fbShopifyMetrics[metric] = !state.fbShopifyMetrics[metric];
+          const isOn = state.fbShopifyMetrics[metric];
+          btn.className = `fb-metric-toggle inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+            isOn ? toggleStyleMap[metric] : 'bg-white text-slate-500 border-slate-300 hover:bg-slate-50'
+          }`;
+          renderCharts(getFilteredMonths());
+        });
+      });
+
       document.getElementById('toggleFullCampaignTableBtn').addEventListener('click', () => {
         state.showFullCampaigns = !state.showFullCampaigns;
         const card = document.getElementById('detailedCampaignsCard');
@@ -1853,6 +2063,34 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
         card.classList.toggle('hidden', !state.showFullCampaigns);
         txt.textContent = state.showFullCampaigns ? "Hide Detailed Delivery & Funnel Metrics" : "Show Full Delivery & Funnel Metrics";
         chev.style.transform = state.showFullCampaigns ? "rotate(180deg)" : "rotate(0deg)";
+      });
+
+      // Facebook Engagement vs Shopify Metric Toggle Pills
+      const pillStyles = {
+        revenue:  { active: "bg-slate-900 text-white border-slate-900",     inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
+        orders:   { active: "bg-emerald-600 text-white border-emerald-600", inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
+        fbClicks: { active: "bg-indigo-600 text-white border-indigo-600",   inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
+        fbCtr:    { active: "bg-amber-500 text-white border-amber-500",     inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
+        fbReach:  { active: "bg-rose-600 text-white border-rose-600",       inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" }
+      };
+
+      document.querySelectorAll('.fb-metric-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const metric = btn.getAttribute('data-metric');
+          const activeCount = Object.values(state.fbShopifyMetrics).filter(Boolean).length;
+          if (state.fbShopifyMetrics[metric] && activeCount <= 1) {
+            showToast("Keep at least one metric active on the chart.", true);
+            return;
+          }
+          state.fbShopifyMetrics[metric] = !state.fbShopifyMetrics[metric];
+          document.querySelectorAll('.fb-metric-pill').forEach(p => {
+            const mKey = p.getAttribute('data-metric');
+            const isOn = !!state.fbShopifyMetrics[mKey];
+            const stylePair = pillStyles[mKey] || pillStyles.revenue;
+            p.className = `fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isOn ? stylePair.active : stylePair.inactive}`;
+          });
+          renderCharts(getFilteredMonths());
+        });
       });
 
       // SKU Search & Sort
@@ -1963,13 +2201,20 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
 
       // Window Resize Listener for Charts
       window.addEventListener('resize', () => {
-        Object.values(chartInstances).forEach(chart => {
-          if (chart && typeof chart.resize === 'function') chart.resize();
-        });
+        if (typeof window.Chart === 'undefined') {
+          renderCharts(getFilteredMonths());
+        } else {
+          Object.values(chartInstances).forEach(chart => {
+            if (chart && typeof chart.resize === 'function') chart.resize();
+          });
+        }
       });
 
       // Initial Render + Chart.js Wait Safeguard
       refreshDashboard();
+      setTimeout(() => {
+        renderCharts(getFilteredMonths());
+      }, 250);
       if (typeof window.Chart === 'undefined') {
         let retries = 0;
         const chartPoll = setInterval(() => {
@@ -1979,6 +2224,126 @@ Based on your active dashboard view (**${fmtCurrency(totRev)}** gross revenue ac
             if (typeof window.Chart !== 'undefined') renderCharts(getFilteredMonths());
           }
         }, 150);
+      }
+    }
+
+    // =========================================================================
+    // 6. ASK GEMINI AI ANALYST HANDLER
+    // =========================================================================
+    function formatAiMarkdown(text) {
+      return (text || '')
+        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+        .replace(/^## (.*$)/gim, '<h3>$1</h3>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/^\* (.*$)/gim, '<li>$1</li>')
+        .replace(/^- (.*$)/gim, '<li>$1</li>')
+        .replace(/(<li>.*<\/li>)/gis, '<ul>$1</ul>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/^(?!<h3|<ul|<p)(.+)$/gim, '<p>$1</p>');
+    }
+
+    async function handleAskGemini(question) {
+      const initialEl = document.getElementById('geminiInitialState');
+      const loadingEl = document.getElementById('geminiLoadingState');
+      const responseEl = document.getElementById('geminiResponseContent');
+      const submitBtn = document.getElementById('geminiSubmitBtn');
+
+      initialEl.classList.add('hidden');
+      responseEl.classList.add('hidden');
+      loadingEl.classList.remove('hidden');
+      submitBtn.disabled = true;
+
+      const months = getFilteredMonths();
+      const campaigns = getFilteredCampaigns(months);
+      const totalRev = months.reduce((a, m) => a + m.revenue, 0);
+      const totalSpend = months.reduce((a, m) => a + m.adSpend, 0);
+      const totalOrders = months.reduce((a, m) => a + m.orders, 0);
+
+      const contextSummary = {
+        brand: "Staff Co.",
+        currency: "PHP (₱)",
+        timeframe: state.timeframe,
+        categoryFilter: state.category,
+        totals: {
+          grossRevenue: totalRev,
+          orders: totalOrders,
+          adSpend: totalSpend,
+          blendedMER: totalSpend > 0 ? Number((totalRev / totalSpend).toFixed(2)) : 0
+        },
+        monthlyTrend: months.map(m => ({
+          month: m.month,
+          revenue: m.revenue,
+          orders: m.orders,
+          visits: m.visits,
+          cvrPct: Number(m.cvr.toFixed(2)),
+          adSpend: m.adSpend,
+          metaRevenue: m.metaRevenue,
+          fbClicks: m.fbClicks,
+          fbCtrPct: Number(m.fbCtr.toFixed(2)),
+          fbReach: m.fbReach
+        })),
+        campaigns: campaigns.map(c => ({
+          name: c.name,
+          funnel: c.funnel,
+          spend: c.spend,
+          orders: c.orders,
+          cpa: Number(c.cpa.toFixed(2)),
+          roas: Number(c.roas.toFixed(2))
+        })),
+        topProducts: (state.dataset.products || []).slice(0, 6)
+      };
+
+      const savedKey = (localStorage.getItem('staffco_gemini_api_key') || '').trim();
+      const systemPrompt = `You are a senior e-commerce growth & merchandising analyst for Staff Co., a contemporary apparel brand on Shopify. All monetary amounts are in Philippine Pesos (₱ / PHP). Answer concisely using bullet points and exact numbers from this live dashboard JSON:\n${JSON.stringify(contextSummary)}`;
+
+      try {
+        const modelsToTry = ['gemini-3.5-flash', 'gemini-3-flash-preview'];
+        let answerText = '';
+        let lastErr = null;
+
+        for (const modelName of modelsToTry) {
+          const url = savedKey
+            ? `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(savedKey)}`
+            : `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
+
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: `${systemPrompt}\n\nUser Question: ${question}` }] }]
+            })
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            answerText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (answerText) break;
+          } else {
+            const errJson = await res.json().catch(() => ({}));
+            lastErr = errJson?.error?.message || `HTTP ${res.status}`;
+            if (res.status !== 404) break;
+          }
+        }
+
+        if (!answerText) {
+          throw new Error(lastErr || 'No response returned from Gemini API.');
+        }
+
+        loadingEl.classList.add('hidden');
+        responseEl.innerHTML = formatAiMarkdown(answerText);
+        responseEl.classList.remove('hidden');
+      } catch (err) {
+        loadingEl.classList.add('hidden');
+        responseEl.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1">
+            <div class="font-bold">Unable to reach Gemini API (${err.message})</div>
+            <div>Open <strong>API Key Settings</strong> in the header above and enter a valid Gemini API key, or verify your network/quota settings.</div>
+          </div>
+        `;
+        responseEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
       }
     }
 
