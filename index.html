@@ -117,10 +117,10 @@
           </div>
 
           <!-- Mobile Quick Jump to AI -->
-          <a href="#ask-gemini-section" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-sm hover:bg-indigo-700">
+          <button type="button" id="mobileOpenAiSidebarBtn" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-sm hover:bg-indigo-700">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             Ask AI
-          </a>
+          </button>
         </div>
 
         <!-- Global Filters & Data Actions -->
@@ -156,11 +156,11 @@
             <span>Import / Switch Data</span>
           </button>
 
-          <!-- Desktop Jump to Gemini Analyst -->
-          <a href="#ask-gemini-section" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-indigo-600 text-sm font-semibold shadow-sm transition">
+          <!-- Desktop Toggle for Gemini Analyst Sidebar -->
+          <button type="button" id="desktopOpenAiSidebarBtn" class="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-indigo-600 text-sm font-semibold shadow-sm transition">
             <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
             <span>Ask Gemini Analyst</span>
-          </a>
+          </button>
         </div>
       </div>
     </div>
@@ -216,23 +216,6 @@
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <span class="text-slate-500">Average Order Value (AOV):</span>
             <span id="kpiAov" class="font-bold text-slate-800">₱88.06</span>
-          </div>
-        </div>
-
-        <!-- KPI 2: Total Orders & AOV -->
-        <div class="card-surface p-5 flex flex-col justify-between">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Orders</p>
-              <h2 id="kpiOrders" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">16,840</h2>
-            </div>
-            <span id="kpiOrdersMom" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">
-              +14.2% MoM
-            </span>
-          </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-slate-500">Average Order Value (AOV):</span>
-            <span id="kpiAov" class="font-bold text-slate-800">$88.06</span>
           </div>
         </div>
 
@@ -485,36 +468,6 @@
         </div>
       </div>
 
-      <!-- Monthly Facebook Engagement (CTR, Clicks, Reach) vs. Shopify Sales & Revenue (Dedicated Multi-Y-Axis Chart) -->
-      <div class="card-surface p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 class="text-base font-bold text-slate-900">Monthly Facebook Engagement vs. Shopify Sales & Revenue</h3>
-            <p class="text-xs text-slate-500">Toggle metrics below — each active metric plots on its own dedicated color-coded Y-axis</p>
-          </div>
-          <div id="fbEngagementToggles" class="flex flex-wrap items-center gap-2">
-            <button type="button" data-metric="revenue" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 text-white border-slate-900">
-              Shopify Revenue (₱)
-            </button>
-            <button type="button" data-metric="orders" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-600 text-white border-emerald-600">
-              Shopify Sales (Orders)
-            </button>
-            <button type="button" data-metric="fbClicks" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-indigo-600 text-white border-indigo-600">
-              FB Link Clicks
-            </button>
-            <button type="button" data-metric="fbCtr" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-amber-500 text-white border-amber-500">
-              FB CTR (%)
-            </button>
-            <button type="button" data-metric="fbReach" class="fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-rose-600 text-white border-rose-600">
-              FB Reach
-            </button>
-          </div>
-        </div>
-        <div class="relative w-full h-[310px] sm:h-[340px]" style="position: relative; height: 325px; width: 100%; min-height: 290px;">
-          <canvas id="fbEngagementShopifyChart" style="display: block; width: 100%; height: 100%;"></canvas>
-        </div>
-      </div>
-
       <!-- Expandable Detailed Meta Ads Campaign Performance Matrix -->
       <div id="detailedCampaignsCard" class="hidden card-surface p-5 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
@@ -663,111 +616,134 @@
       </div>
     </section>
 
-    <!-- SECTION 5: ASK GEMINI AI DATA ANALYST -->
-    <section id="ask-gemini-section" class="scroll-mt-24" aria-label="Ask Gemini AI Data Analyst">
-      <div class="card-surface overflow-hidden border-indigo-200/80 shadow-md">
-        <!-- Header Banner -->
-        <div class="bg-slate-900 text-white px-5 sm:px-7 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-start sm:items-center gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="text-base sm:text-lg font-bold tracking-tight">Ask Gemini — Staff Co. AI Merchandising & Growth Analyst</h2>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/30 text-indigo-200 border border-indigo-400/30">Live Data Grounded</span>
-              </div>
-              <p class="text-xs text-slate-300 mt-0.5">Ask questions about your active timeframe, categories, product conversion bottlenecks, or Facebook Ads ROAS.</p>
-            </div>
-          </div>
+  </main>
 
-          <!-- Optional Custom API Key Toggle (for local offline testing) -->
+  <!-- FLOATING EDGE TAB TO EXPAND ASK GEMINI SIDEBAR -->
+  <button
+    type="button"
+    id="floatingAiTabBtn"
+    aria-label="Open Ask Gemini AI Sidebar"
+    class="fixed right-0 top-1/2 -translate-y-1/2 z-30 hidden sm:flex items-center gap-2 bg-slate-900 hover:bg-indigo-600 text-white pl-3.5 pr-3 py-3 rounded-l-2xl shadow-xl border border-r-0 border-slate-700 transition-all group"
+  >
+    <svg class="w-4 h-4 text-indigo-300 group-hover:text-white shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+    <span class="text-xs font-bold tracking-wide">Ask AI</span>
+  </button>
+
+  <!-- COLLAPSIBLE ASK GEMINI AI ANALYST SIDEBAR DRAWER -->
+  <div id="aiSidebarBackdrop" class="fixed inset-0 z-40 hidden bg-slate-900/40 backdrop-blur-[2px] transition-opacity"></div>
+
+  <aside
+    id="ask-gemini-section"
+    aria-label="Ask Gemini AI Data Analyst Sidebar"
+    class="fixed top-0 right-0 z-50 h-full w-full sm:w-[440px] md:w-[480px] bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col"
+  >
+    <!-- Sidebar Header -->
+    <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <button id="toggleApiKeyBtn" class="text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg border border-slate-700 transition">
-              API Key Settings
-            </button>
+            <h2 class="text-sm sm:text-base font-bold tracking-tight truncate">Ask Gemini Analyst</h2>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 shrink-0">Live Data</span>
           </div>
-        </div>
-
-        <!-- Collapsible API Key Input (Hidden by default since Canvas injects API key automatically) -->
-        <div id="apiKeyDrawer" class="hidden bg-slate-800 text-slate-200 px-5 sm:px-7 py-3.5 border-b border-slate-700 text-xs">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-            <label for="customApiKeyInput" class="font-semibold text-slate-300 shrink-0">Gemini API Key:</label>
-            <input id="customApiKeyInput" type="password" placeholder="Paste your AIza... Gemini API key (or leave blank in Canvas)..." class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
-            <button id="saveApiKeyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shrink-0">
-              Save Key
-            </button>
-            <span class="text-slate-400 shrink-0">Model: <code class="text-indigo-300">gemini-3.5-flash</code></span>
-          </div>
-          <p id="apiKeyStatusMsg" class="mt-2 text-[11px] text-slate-400 hidden"></p>
-        </div>
-
-        <!-- Main AI Chat & Prompt Workspace -->
-        <div class="p-5 sm:p-7 bg-white space-y-5">
-          <!-- One-Click Suggested Prompt Chips -->
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Suggested Executive Questions (Click to Analyze)</p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
-                Which product category is driving our highest margin & revenue growth?
-              </button>
-              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
-                How strongly does Facebook Ad spend correlate with total store revenue & organic lift?
-              </button>
-              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
-                Identify underperforming SKUs with high page views but low conversion or low stock.
-              </button>
-              <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
-                What Meta Ads budget shift would improve our blended ROAS & contribution margin next month?
-              </button>
-            </div>
-          </div>
-
-          <!-- Input Bar -->
-          <form id="geminiChatForm" class="flex flex-col sm:flex-row gap-2.5">
-            <input
-              id="geminiPromptInput"
-              type="text"
-              required
-              placeholder="Ask anything about Staff Co.'s sales, categories, visits, or Facebook Ads..."
-              class="flex-1 text-sm bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
-            />
-            <button
-              id="geminiSubmitBtn"
-              type="submit"
-              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition shrink-0 disabled:opacity-50"
-            >
-              <span>Analyze Data</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-          </form>
-
-          <!-- AI Output Area -->
-          <div id="geminiOutputContainer" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 min-h-[140px]">
-            <div id="geminiInitialState" class="flex flex-col sm:flex-row items-start sm:items-center gap-3 text-slate-500 text-xs sm:text-sm">
-              <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 font-bold">AI</div>
-              <p>Ready to analyze <strong class="text-slate-800">Staff Co.'s live filtered metrics</strong>. Click any suggested question above or type your own business query to receive data-backed recommendations.</p>
-            </div>
-
-            <!-- Loading Skeleton -->
-            <div id="geminiLoadingState" class="hidden space-y-3 animate-pulse">
-              <div class="flex items-center gap-2 text-xs font-semibold text-indigo-600">
-                <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                <span>Crunching Staff Co. Shopify & Meta Ads numbers...</span>
-              </div>
-              <div class="h-3 bg-slate-200 rounded w-3/4"></div>
-              <div class="h-3 bg-slate-200 rounded w-full"></div>
-              <div class="h-3 bg-slate-200 rounded w-5/6"></div>
-            </div>
-
-            <!-- Formatted Answer -->
-            <div id="geminiResponseContent" class="hidden ai-prose"></div>
-          </div>
+          <p class="text-[11px] text-slate-300 truncate">Grounded in Staff Co.'s active filters</p>
         </div>
       </div>
-    </section>
 
-  </main>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="toggleApiKeyBtn" type="button" class="text-[11px] font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg border border-slate-700 transition">
+          API Key
+        </button>
+        <button id="closeAiSidebarBtn" type="button" aria-label="Collapse Ask Gemini Sidebar" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible API Key Input -->
+    <div id="apiKeyDrawer" class="hidden bg-slate-800 text-slate-200 px-5 py-3 border-b border-slate-700 text-xs shrink-0">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <label for="customApiKeyInput" class="font-semibold text-slate-300">Gemini API Key:</label>
+          <span class="text-[11px] text-slate-400">Model: <code class="text-indigo-300">gemini-3.5-flash</code></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="customApiKeyInput" type="password" placeholder="Paste AIza... key (or leave blank in Canvas)" class="flex-1 bg-slate-900 border border-slate-600 rounded-lg px-3 py-1.5 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400" />
+          <button id="saveApiKeyBtn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition shrink-0">
+            Save
+          </button>
+        </div>
+      </div>
+      <p id="apiKeyStatusMsg" class="mt-2 text-[11px] text-slate-400 hidden"></p>
+    </div>
+
+    <!-- Scrollable Body: Suggested Prompts + AI Response -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5 bg-white">
+      <!-- Suggested Questions -->
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Suggested Executive Questions</p>
+        <div class="flex flex-col gap-2">
+          <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+            Which product category is driving our highest margin & revenue growth?
+          </button>
+          <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+            How strongly does Facebook Ad spend correlate with total store revenue & organic lift?
+          </button>
+          <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+            Identify underperforming SKUs with high page views but low conversion or low stock.
+          </button>
+          <button type="button" class="prompt-chip text-left text-xs font-medium px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 transition">
+            What Meta Ads budget shift would improve our blended ROAS & contribution margin next month?
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Output Area -->
+      <div id="geminiOutputContainer" class="rounded-2xl bg-slate-50 border border-slate-200/90 p-4 min-h-[180px]">
+        <div id="geminiInitialState" class="flex items-start gap-3 text-slate-500 text-xs leading-relaxed">
+          <div class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0 font-bold">AI</div>
+          <p>Ready to analyze <strong class="text-slate-800">Staff Co.'s live filtered metrics</strong> while you browse your charts. Click a prompt above or ask a question below.</p>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <div id="geminiLoadingState" class="hidden space-y-3 animate-pulse">
+          <div class="flex items-center gap-2 text-xs font-semibold text-indigo-600">
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+            <span>Crunching Staff Co. Shopify & Meta Ads numbers...</span>
+          </div>
+          <div class="h-3 bg-slate-200 rounded w-3/4"></div>
+          <div class="h-3 bg-slate-200 rounded w-full"></div>
+          <div class="h-3 bg-slate-200 rounded w-5/6"></div>
+        </div>
+
+        <!-- Formatted Answer -->
+        <div id="geminiResponseContent" class="hidden ai-prose"></div>
+      </div>
+    </div>
+
+    <!-- Pinned Bottom Prompt Input Bar -->
+    <div class="p-4 border-t border-slate-200 bg-slate-50/80 shrink-0">
+      <form id="geminiChatForm" class="flex gap-2">
+        <input
+          id="geminiPromptInput"
+          type="text"
+          required
+          placeholder="Ask about sales, categories, or FB Ads..."
+          class="flex-1 text-xs sm:text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+        />
+        <button
+          id="geminiSubmitBtn"
+          type="submit"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition shrink-0 disabled:opacity-50"
+        >
+          <span>Ask</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </form>
+    </div>
+  </aside>
 
   <!-- DATA IMPORT / SAMPLE DATASET MODAL -->
   <div id="dataModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1790,7 +1766,7 @@
       }
 
       // Chart 5: Monthly FB Engagement (CTR, Clicks, Reach) vs Shopify Sales & Revenue (Dedicated Y-Axes)
-      const ctx5 = document.getElementById('fbEngagementShopifyChart') || document.getElementById('fbShopifyMultiAxisChart');
+      const ctx5 = document.getElementById('fbShopifyMultiAxisChart');
       if (ctx5) {
         const active = state.fbShopifyMetrics;
         const metricDefs = [
@@ -1854,7 +1830,10 @@
             data: d.data
           })));
         } else {
-          if (chartInstances.fbShopifyMulti) chartInstances.fbShopifyMulti.destroy();
+          if (chartInstances.fbShopifyMulti) {
+            chartInstances.fbShopifyMulti.destroy();
+            chartInstances.fbShopifyMulti = null;
+          }
           const datasets = enabledDefs.map(d => ({
             label: d.label,
             data: d.data,
@@ -2065,34 +2044,6 @@
         chev.style.transform = state.showFullCampaigns ? "rotate(180deg)" : "rotate(0deg)";
       });
 
-      // Facebook Engagement vs Shopify Metric Toggle Pills
-      const pillStyles = {
-        revenue:  { active: "bg-slate-900 text-white border-slate-900",     inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
-        orders:   { active: "bg-emerald-600 text-white border-emerald-600", inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
-        fbClicks: { active: "bg-indigo-600 text-white border-indigo-600",   inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
-        fbCtr:    { active: "bg-amber-500 text-white border-amber-500",     inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" },
-        fbReach:  { active: "bg-rose-600 text-white border-rose-600",       inactive: "bg-white text-slate-600 border-slate-200 hover:bg-slate-50" }
-      };
-
-      document.querySelectorAll('.fb-metric-pill').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const metric = btn.getAttribute('data-metric');
-          const activeCount = Object.values(state.fbShopifyMetrics).filter(Boolean).length;
-          if (state.fbShopifyMetrics[metric] && activeCount <= 1) {
-            showToast("Keep at least one metric active on the chart.", true);
-            return;
-          }
-          state.fbShopifyMetrics[metric] = !state.fbShopifyMetrics[metric];
-          document.querySelectorAll('.fb-metric-pill').forEach(p => {
-            const mKey = p.getAttribute('data-metric');
-            const isOn = !!state.fbShopifyMetrics[mKey];
-            const stylePair = pillStyles[mKey] || pillStyles.revenue;
-            p.className = `fb-metric-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isOn ? stylePair.active : stylePair.inactive}`;
-          });
-          renderCharts(getFilteredMonths());
-        });
-      });
-
       // SKU Search & Sort
       document.getElementById('skuSearchInput').addEventListener('input', (e) => {
         state.skuSearch = e.target.value.toLowerCase().trim();
@@ -2148,6 +2099,29 @@
         const raw = document.getElementById('customDataTextarea').value;
         if (parseAndApplyCustomData(raw)) {
           closeModal();
+        }
+      });
+
+      // Ask Gemini AI Sidebar Open / Collapse Controls
+      const aiSidebar = document.getElementById('ask-gemini-section');
+      const aiBackdrop = document.getElementById('aiSidebarBackdrop');
+      const openAiSidebar = () => {
+        aiSidebar.classList.remove('translate-x-full');
+        aiBackdrop.classList.remove('hidden');
+      };
+      const closeAiSidebar = () => {
+        aiSidebar.classList.add('translate-x-full');
+        aiBackdrop.classList.add('hidden');
+      };
+
+      document.getElementById('desktopOpenAiSidebarBtn').addEventListener('click', openAiSidebar);
+      document.getElementById('mobileOpenAiSidebarBtn').addEventListener('click', openAiSidebar);
+      document.getElementById('floatingAiTabBtn').addEventListener('click', openAiSidebar);
+      document.getElementById('closeAiSidebarBtn').addEventListener('click', closeAiSidebar);
+      aiBackdrop.addEventListener('click', closeAiSidebar);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !aiSidebar.classList.contains('translate-x-full')) {
+          closeAiSidebar();
         }
       });
 
